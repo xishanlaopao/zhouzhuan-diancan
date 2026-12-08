@@ -42,15 +42,7 @@
       <a href="history.html">历史</a>
     </div>
   </div>
-  <div class="phone-note">
-    <h2>页面说明：送达核销</h2>
-    <ul>
-      <li>一键标记已送达，支持拍照留痕与备注。</li>
-      <li>标记送达后订单进入「已送达」；住户未点击确认的，由系统自动完结。</li>
-      <li>送达不成（无人应门等）可上报异常，转管理员处理。</li>
-    </ul>
-    <p><a href="../index.html">← 返回原型总览</a></p>
-  </div>
+
 </div>
 
 <div class="modal-mask" id="modal-fail">
@@ -61,7 +53,7 @@
     </div>
     <div class="m-actions">
       <button class="btn btn-outline" data-close="modal-fail">取消</button>
-      <button class="btn btn-danger" onclick="hideModal('modal-fail');toast('异常已上报（演示）');setTimeout(function(){location.href='tasks.html';},800)">上报</button>
+      <button class="btn btn-danger" onclick="hideModal('modal-fail');toast('异常已上报');setTimeout(function(){location.href='tasks.html';},800)">上报</button>
     </div>
   </div>
 </div>
@@ -69,7 +61,7 @@
 <script src="assets/main.js?v=7"></script>
 <script>
   function done() {
-    toast("已标记送达，订单进入已送达（演示）");
+    toast("已标记送达，订单进入已送达");
     setTimeout(function(){ location.href = "tasks.html"; }, 1000);
   }
 </script>

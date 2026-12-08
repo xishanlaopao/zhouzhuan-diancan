@@ -63,15 +63,7 @@
       <a href="history.html">历史</a>
     </div>
   </div>
-  <div class="phone-note">
-    <h2>页面说明：配送任务列表</h2>
-    <ul>
-      <li>显示被指派的配送任务块（楼栋/房间/菜品/份数/餐次），支持按餐次与状态筛选。</li>
-      <li>「接单」后任务转为配送中；逐户「去送达」完成核销。</li>
-      <li>送达失败可上报异常，转管理员处理。</li>
-    </ul>
-    <p><a href="../index.html">← 返回原型总览</a></p>
-  </div>
+
 </div>
 
 <div class="modal-mask" id="modal-fail">
@@ -84,7 +76,7 @@
     <div class="form-item"><label>情况说明</label><textarea rows="2" placeholder="如：敲门无人，已电话留言"></textarea></div>
     <div class="m-actions">
       <button class="btn btn-outline" data-close="modal-fail">取消</button>
-      <button class="btn btn-danger" onclick="hideModal('modal-fail');toast('异常已上报，等待管理员处理（演示）')">上报</button>
+      <button class="btn btn-danger" onclick="hideModal('modal-fail');toast('异常已上报，等待管理员处理')">上报</button>
     </div>
   </div>
 </div>
