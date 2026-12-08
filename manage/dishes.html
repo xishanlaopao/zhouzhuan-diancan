@@ -4,36 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>餐饮管理端 · 当日菜品</title>
-<link rel="stylesheet" href="../assets/style.css?v=7">
-<style>
-  .dish-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .d2-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; position: relative; }
-  .d2-card .d2-img { width: 100%; height: 92px; object-fit: cover; display: block; }
-  .d2-card .d2-body { padding: 9px 10px 11px; }
-  .d2-card .d2-name { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .d2-card .d2-stock { font-size: 11px; color: var(--text-secondary); margin: 3px 0 7px; }
-  .d2-card .d2-ops { display: flex; gap: 5px; }
-  .d2-card .d2-ops button { flex: 1; min-width: 0; padding: 5px 2px; font-size: 11px; border-radius: 5px; border: 1px solid var(--border); background: #fff; color: var(--text-secondary); cursor: pointer; font-family: inherit; }
-  .d2-card .d2-ops button.warn { color: var(--warning); border-color: var(--warning); }
-  .d2-card .d2-ops button.off-b { color: var(--danger); border-color: var(--danger); }
-  .d2-card.off { opacity: .55; }
-  .d2-sold-stamp {
-    position: absolute; top: 30px; left: 50%; transform: translateX(-50%) rotate(-14deg);
-    border: 2px solid rgba(90,90,90,.85); color: rgba(90,90,90,.85);
-    font-size: 16px; font-weight: bold; letter-spacing: 3px;
-    padding: 1px 10px; border-radius: 5px; background: rgba(255,255,255,.25);
-    pointer-events: none;
-  }
-</style>
+<link rel="stylesheet" href="../assets/mobile.css?v=2">
 </head>
 <body>
 <div class="phone-wrap">
   <div class="phone">
-    <div class="m-header">
-      <span>当日菜品 · 12月8日</span>
-      <a class="hdr-link" href="dish-edit.html" style="color:var(--primary);font-weight:600;">＋ 新增</a>
+
+    <!-- iOS 状态栏 -->
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <span class="sb-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1F1F1F"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1F1F1F"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1F1F1F"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1F1F1F"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 4.5C2.9 2.8 5.3 1.8 8 1.8s5.1 1 7 2.7" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 7.2C4.7 6 6.3 5.3 8 5.3s3.3.7 4.6 1.9" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10" r="1.4" fill="#1F1F1F"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#1F1F1F" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#1F1F1F"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1F1F1F" fill-opacity=".4"/></svg>
+      </span>
     </div>
-    <div class="m-body">
+
+    <!-- 导航栏 -->
+    <div class="m-header">
+      <span class="m-side"></span>
+      <span class="m-title">当日菜品</span>
+      <a class="hdr-user" href="dish-edit.html" style="color:var(--brand);font-weight:600;background:var(--brand-light);border-color:transparent;">＋ 新增</a>
+    </div>
+
+    <div class="m-body scroll">
       <!-- 早/中/晚 分段控件 -->
       <div class="seg" id="segMeal">
         <a class="active" onclick="switchMeal('lunch', this)">午餐 <span class="s-count">4</span></a>
@@ -48,11 +42,12 @@
             <img class="d2-img" src="../assets/img/paigu.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">红烧排骨</div>
-              <div class="d2-stock">库存：28/30 份 · 26 户</div>
+              <div class="d2-stock">¥12 · 已订 28/30 份</div>
+              <div class="stock-bar"><i style="width:93%;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
@@ -60,23 +55,25 @@
             <img class="d2-img" src="../assets/img/shishu.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">清炒时蔬</div>
-              <div class="d2-stock">库存：15/40 份 · 15 户</div>
+              <div class="d2-stock">¥5 · 已订 15/40 份</div>
+              <div class="stock-bar"><i class="low" style="width:38%;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
           <div class="d2-card off">
+            <span class="sold-stamp">已售罄</span>
             <img class="d2-img" src="../assets/img/tangcuyu.jpg" alt="">
-            <div class="d2-sold-stamp">已售罄</div>
             <div class="d2-body">
               <div class="d2-name">糖醋鱼</div>
-              <div class="d2-stock">库存：20/20 份 · 18 户</div>
+              <div class="d2-stock">¥15 · 已订 20/20 份</div>
+              <div class="stock-bar"><i style="width:100%;background:var(--disabled);"></i></div>
               <div class="d2-ops">
-                <button onclick="toast('已恢复供应')">恢复</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button class="btn btn-outline" onclick="toast('已恢复供应，住户端同步上线')">恢复</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
               </div>
             </div>
           </div>
@@ -84,11 +81,12 @@
             <img class="d2-img" src="../assets/img/fanqietang.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">番茄蛋汤</div>
-              <div class="d2-stock">库存：23 份 · 23 户</div>
+              <div class="d2-stock">¥3 · 已订 23/40 份</div>
+              <div class="stock-bar"><i style="width:58%;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
@@ -102,11 +100,12 @@
             <img class="d2-img" src="../assets/img/baozi.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">肉包</div>
-              <div class="d2-stock">库存：40/60 份 · 34 户</div>
+              <div class="d2-stock">¥2.5 · 已订 40/60 份</div>
+              <div class="stock-bar"><i style="width:67%;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
@@ -114,11 +113,12 @@
             <img class="d2-img" src="../assets/img/xiaomizhou.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">小米粥</div>
-              <div class="d2-stock">库存：充足</div>
+              <div class="d2-stock">¥2 · 库存充足</div>
+              <div class="stock-bar"><i style="width:85%;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
@@ -126,11 +126,12 @@
             <img class="d2-img" src="../assets/img/jidan.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">水煮蛋</div>
-              <div class="d2-stock">库存：充足</div>
+              <div class="d2-stock">¥1.5 · 库存充足</div>
+              <div class="stock-bar"><i style="width:90%;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
@@ -144,11 +145,12 @@
             <img class="d2-img" src="../assets/img/qingjiao.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">青椒肉丝</div>
-              <div class="d2-stock">库存：28/30 份 · 未开餐</div>
+              <div class="d2-stock">¥8 · 未开餐 · 计划 30 份</div>
+              <div class="stock-bar"><i style="width:0;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
@@ -156,11 +158,12 @@
             <img class="d2-img" src="../assets/img/baicai.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">醋溜白菜</div>
-              <div class="d2-stock">库存：充足 · 未开餐</div>
+              <div class="d2-stock">¥4 · 未开餐 · 库存充足</div>
+              <div class="stock-bar"><i style="width:0;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
@@ -168,11 +171,12 @@
             <img class="d2-img" src="../assets/img/zicaitang.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">紫菜蛋花汤</div>
-              <div class="d2-stock">库存：充足 · 未开餐</div>
+              <div class="d2-stock">¥3 · 未开餐 · 库存充足</div>
+              <div class="stock-bar"><i style="width:0;"></i></div>
               <div class="d2-ops">
-                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
-                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
-                <button onclick="toast('打开编辑')">编辑</button>
+                <button class="btn btn-warn-outline" onclick="toast('已标记售罄，住户端同步置灰')">售罄</button>
+                <button class="btn btn-danger-outline" onclick="showModal('modal-off')">下架</button>
+                <button class="btn btn-plain" onclick="location.href='dish-edit.html'">编辑</button>
               </div>
             </div>
           </div>
@@ -180,16 +184,41 @@
       </div>
     </div>
 
+    <!-- 底部标签栏 -->
     <div class="m-tabbar">
-      <a href="dashboard.html">工作台</a>
-      <a href="dishes.html" class="active">菜品</a>
-      <a href="orders.html">订单</a>
-      <a href="delivery.html">配送</a>
+      <a href="dashboard.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        工作台
+      </a>
+      <a href="dishes.html" class="active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-8 7.5A8 8 0 0 1 4 13z"/><path d="M9 9.5V8"/><path d="M12 9.5V6.5"/><path d="M15 9.5V8"/></svg>
+        菜品
+      </a>
+      <a href="orders.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21V3.5z"/><path d="M9 8.5h6"/><path d="M9 12.5h6"/></svg>
+        订单
+      </a>
+      <a href="delivery.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l3-9h9l2.5 5.5L21 10v6h-3"/><path d="M3 16h15v3H3v-3z"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg>
+        配送
+      </a>
     </div>
   </div>
-
 </div>
-<script src="../assets/main.js?v=7"></script>
+
+<!-- 下架二次确认（住户端同步置灰） -->
+<div class="modal-mask" id="modal-off">
+  <div class="modal">
+    <h3>确认下架</h3>
+    <p>下架后该菜品在住户端立即置灰不可点，已订订单不受影响。</p>
+    <div class="m-actions">
+      <button class="btn btn-plain" data-close="modal-off">再想想</button>
+      <button class="btn btn-danger" onclick="hideModal('modal-off');toast('已下架，住户端同步置灰')">确认下架</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/main.js?v=8"></script>
 <script>
   function switchMeal(name, el) {
     document.querySelectorAll("#segMeal a").forEach(function (a) { a.classList.remove("active"); });

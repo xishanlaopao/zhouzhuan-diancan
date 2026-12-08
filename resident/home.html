@@ -3,321 +3,478 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>点餐</title>
-<link rel="stylesheet" href="../assets/style.css?v=7">
-<style>
-  .m-dish .m-img.soldimg { filter: grayscale(1); opacity: .6; }
-  .sold-tip { position: relative; }
-  .sold-tip::after {
-    content: "已售罄"; position: absolute; left: 0; top: 30px;
-    background: rgba(0,0,0,.55); color: #fff; font-size: 11px;
-    padding: 2px 8px; border-radius: 3px;
-  }
-</style>
+<title>点餐 · 住户端</title>
+<link rel="stylesheet" href="../assets/mobile.css?v=1">
 </head>
 <body>
 <div class="phone-wrap">
   <div class="phone">
+
+    <!-- iOS 状态栏 -->
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <span class="sb-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1F1F1F"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1F1F1F"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1F1F1F"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1F1F1F"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 4.5C2.9 2.8 5.3 1.8 8 1.8s5.1 1 7 2.7" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 7.2C4.7 6 6.3 5.3 8 5.3s3.3.7 4.6 1.9" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10" r="1.4" fill="#1F1F1F"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#1F1F1F" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#1F1F1F"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1F1F1F" fill-opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <!-- 导航栏 -->
     <div class="m-header">
-      <span>点餐</span>
-      <a class="hdr-link" href="login.html">3-502 张女士</a>
+      <span class="m-side"></span>
+      <span class="m-title">点餐</span>
+      <a class="hdr-user" href="orders.html"><span class="u-dot">张</span>3-502 张女士</a>
     </div>
 
-    <!-- 时段横幅 -->
-    <div style="padding:12px 12px 0;flex-shrink:0;">
-      <div class="banner" style="margin-bottom:0;padding:11px 14px;">
-        <div class="b-title" style="font-size:13px;">午餐时段 · 11:00–12:30 配送</div>
-        <div class="b-sub">13:00 前可下单</div>
+    <!-- 主体内容 -->
+    <div class="m-body">
+      <!-- 门店 / 时段信息条 -->
+      <div class="store-bar">
+        <div style="min-width:0;">
+          <div class="st-name">机关食堂 <span class="st-open">营业中</span></div>
+          <div class="st-sub">周转房 1–3 号楼 · 配送上门</div>
+        </div>
+        <div class="st-right">
+          <span class="slot-tag">午餐时段</span>
+          <div class="slot-tip">13:00 前可下单</div>
+        </div>
       </div>
-    </div>
 
-    <!-- 左分类 + 右菜品 -->
-    <div class="menu-layout">
-      <nav class="cat-list" id="catList">
-        <a class="cat active" onclick="switchCat('hot', this)">热销</a>
-        <a class="cat" onclick="switchCat('c1', this)">荤菜</a>
-        <a class="cat" onclick="switchCat('c2', this)">素菜</a>
-        <a class="cat" onclick="switchCat('c3', this)">汤粥</a>
-        <a class="cat" onclick="switchCat('c4', this)">主食</a>
-      </nav>
+      <!-- 今日推荐大图卡（横滑） -->
+      <div class="h-scroll" style="margin-bottom:12px;">
+        <div class="hero-card">
+          <img src="../assets/img/paigu.jpg" alt="红烧排骨">
+          <div class="hc-mask"></div>
+          <span class="hc-tag">今日推荐 · 招牌硬菜</span>
+          <div class="hc-info">
+            <div style="min-width:0;">
+              <div class="hc-name">红烧排骨</div>
+              <div class="hc-sub">酱香入味 · 已订 28 份</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="hc-price">12</span>
+              <button class="hc-btn" onclick="inc('红烧排骨');toast('已加入购物车')">去下单</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="../assets/img/gongbao.jpg" alt="宫保鸡丁">
+          <div class="hc-mask"></div>
+          <span class="hc-tag">今日推荐 · 微辣下饭</span>
+          <div class="hc-info">
+            <div style="min-width:0;">
+              <div class="hc-name">宫保鸡丁</div>
+              <div class="hc-sub">花生香脆 · 已订 15 份</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="hc-price">10</span>
+              <button class="hc-btn" onclick="inc('宫保鸡丁');toast('已加入购物车')">去下单</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <!-- 分类 chips（横滑） -->
+      <div class="cat-chips" id="catChips">
+        <span class="chip active" onclick="switchCat('hot', this)">热销</span>
+        <span class="chip" onclick="switchCat('c1', this)">荤菜</span>
+        <span class="chip" onclick="switchCat('c2', this)">素菜</span>
+        <span class="chip" onclick="switchCat('c3', this)">汤粥</span>
+        <span class="chip" onclick="switchCat('c4', this)">主食</span>
+      </div>
+
+      <!-- 菜品列表（先骨架屏，再出内容） -->
       <div class="dish-flow">
-        <!-- 热销 -->
-        <div class="dish-panel" id="cat-hot">
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/paigu.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">红烧排骨</div>
-              <div class="m-desc">酱香入味 · 附米饭一份</div>
-              <div class="m-stock">库存 12</div>
-              <div class="m-buy">
-                <span class="m-soldout">已订 28 份</span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('红烧排骨')">−</button><span class="qty-num" data-name="红烧排骨">0</span><button class="add-btn" onclick="inc('红烧排骨')">＋</button>
-                </span>
-              </div>
-            </div>
-          </div>
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/tangcuyu.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">糖醋鱼</div>
-              <div class="m-desc">酸甜口 · 现点现做</div>
-              <div class="m-stock">库存 0</div>
-              <div class="m-buy"><span class="m-soldout">今日已订完</span>
-                <span><button class="add-btn" disabled>＋</button></span>
-              </div>
-            </div>
-          </div>
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/fanqietang.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">番茄蛋汤</div>
-              <div class="m-desc">家常汤品</div>
-              <div class="m-stock">库存充足</div>
-              <div class="m-buy"><span class="m-soldout">已订 23 份</span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('番茄蛋汤')">−</button><span class="qty-num" data-name="番茄蛋汤">0</span><button class="add-btn" onclick="inc('番茄蛋汤')">＋</button>
-                </span>
-              </div>
-            </div>
-          </div>
+        <div id="dishSk">
+          <div class="sk-card"><div class="sk sk-img"></div><div class="sk-lines"><div class="sk sk-l w60"></div><div class="sk sk-l w80"></div><div class="sk sk-l w40"></div><div class="sk sk-l"></div></div></div>
+          <div class="sk-card"><div class="sk sk-img"></div><div class="sk-lines"><div class="sk sk-l w80"></div><div class="sk sk-l w60"></div><div class="sk sk-l w40"></div><div class="sk sk-l"></div></div></div>
+          <div class="sk-card"><div class="sk sk-img"></div><div class="sk-lines"><div class="sk sk-l w60"></div><div class="sk sk-l w80"></div><div class="sk sk-l w40"></div><div class="sk sk-l"></div></div></div>
         </div>
 
-        <!-- 荤菜 -->
-        <div class="dish-panel" id="cat-c1" style="display:none;">
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/qingjiao.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">青椒肉丝</div>
-              <div class="m-desc">下饭家常</div>
-              <div class="m-stock">库存 28</div>
-              <div class="m-buy"><span class="m-soldout">已订 12 份</span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('青椒肉丝')">−</button><span class="qty-num" data-name="青椒肉丝">0</span><button class="add-btn" onclick="inc('青椒肉丝')">＋</button>
-                </span>
+        <div id="dishReal" style="display:none;">
+          <!-- 热销 -->
+          <div class="dish-panel" id="cat-hot">
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/paigu.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">红烧排骨</div>
+                <div class="m-desc">酱香入味 · 附米饭一份</div>
+                <div class="m-meta"><span>已订 28 份</span><span class="stock-low">仅剩 5 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price">12</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('红烧排骨')" style="visibility:hidden;">−</button><span class="st-num" data-name="红烧排骨">0</span><button class="st-btn" onclick="inc('红烧排骨')">＋</button>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="m-dish soldout">
+              <span class="sd-corner">今日已订完</span>
+              <img class="m-img" src="../assets/img/tangcuyu.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">糖醋鱼</div>
+                <div class="m-desc">酸甜口 · 现点现做</div>
+                <div class="m-meta"><span>已订 36 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price" style="color:var(--disabled);">15</span>
+                  <button class="sd-remind" onclick="remind('糖醋鱼')">明日提醒</button>
+                </div>
+              </div>
+            </div>
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/fanqietang.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">番茄蛋汤</div>
+                <div class="m-desc">家常汤品 · 现熬</div>
+                <div class="m-meta"><span>已订 23 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price">3</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('番茄蛋汤')" style="visibility:hidden;">−</button><span class="st-num" data-name="番茄蛋汤">0</span><button class="st-btn" onclick="inc('番茄蛋汤')">＋</button>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/gongbao.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">宫保鸡丁</div>
-              <div class="m-desc">微辣 · 花生香</div>
-              <div class="m-stock">库存 20</div>
-              <div class="m-buy"><span class="m-soldout">已订 15 份</span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('宫保鸡丁')">−</button><span class="qty-num" data-name="宫保鸡丁">0</span><button class="add-btn" onclick="inc('宫保鸡丁')">＋</button>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 素菜 -->
-        <div class="dish-panel" id="cat-c2" style="display:none;">
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/shishu.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">清炒时蔬</div>
-              <div class="m-desc">当日鲜蔬</div>
-              <div class="m-stock">库存 25</div>
-              <div class="m-buy"><span class="m-soldout">已订 15 份</span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('清炒时蔬')">−</button><span class="qty-num" data-name="清炒时蔬">0</span><button class="add-btn" onclick="inc('清炒时蔬')">＋</button>
-                </span>
+          <!-- 荤菜 -->
+          <div class="dish-panel" id="cat-c1" style="display:none;">
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/qingjiao.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">青椒肉丝</div>
+                <div class="m-desc">下饭家常 · 大锅现炒</div>
+                <div class="m-meta"><span>已订 12 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price">8</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('青椒肉丝')" style="visibility:hidden;">−</button><span class="st-num" data-name="青椒肉丝">0</span><button class="st-btn" onclick="inc('青椒肉丝')">＋</button>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/gongbao.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">宫保鸡丁</div>
+                <div class="m-desc">微辣 · 花生香</div>
+                <div class="m-meta"><span>已订 15 份</span><span class="stock-low">仅剩 9 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price">10</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('宫保鸡丁')" style="visibility:hidden;">−</button><span class="st-num" data-name="宫保鸡丁">0</span><button class="st-btn" onclick="inc('宫保鸡丁')">＋</button>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="m-dish sold-tip">
-            <img class="m-img soldimg" src="../assets/img/huanggua.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name" style="color:var(--text-2);">凉拌黄瓜</div>
-              <div class="m-desc">爽口凉菜</div>
-              <div class="m-stock" style="color:var(--text-3);">已下架</div>
-              <div class="m-buy"><span class="m-soldout"></span>
-                <span><button class="add-btn" disabled>＋</button></span>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 汤粥 -->
-        <div class="dish-panel" id="cat-c3" style="display:none;">
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/zicaitang.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">紫菜蛋花汤</div>
-              <div class="m-desc">晚餐供应</div>
-              <div class="m-stock">库存充足</div>
-              <div class="m-buy"><span class="m-soldout"></span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('紫菜蛋花汤')">−</button><span class="qty-num" data-name="紫菜蛋花汤">0</span><button class="add-btn" onclick="inc('紫菜蛋花汤')">＋</button>
-                </span>
+          <!-- 素菜 -->
+          <div class="dish-panel" id="cat-c2" style="display:none;">
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/shishu.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">清炒时蔬</div>
+                <div class="m-desc">当日鲜蔬 · 少油少盐</div>
+                <div class="m-meta"><span>已订 15 份</span><span class="tag tag-green" style="font-size:10px;padding:1px 8px;">健康轻食</span></div>
+                <div class="m-buy">
+                  <span class="m-price">5</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('清炒时蔬')" style="visibility:hidden;">−</button><span class="st-num" data-name="清炒时蔬">0</span><button class="st-btn" onclick="inc('清炒时蔬')">＋</button>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="m-dish soldout">
+              <span class="sd-corner">今日已订完</span>
+              <img class="m-img" src="../assets/img/huanggua.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">凉拌黄瓜</div>
+                <div class="m-desc">爽口凉菜 · 蒜香</div>
+                <div class="m-meta"><span>已订 20 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price" style="color:var(--disabled);">4</span>
+                  <button class="sd-remind" onclick="remind('凉拌黄瓜')">明日提醒</button>
+                </div>
               </div>
             </div>
           </div>
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/xiaomizhou.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">小米粥</div>
-              <div class="m-desc">早餐供应</div>
-              <div class="m-stock">库存充足</div>
-              <div class="m-buy"><span class="m-soldout"></span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('小米粥')">−</button><span class="qty-num" data-name="小米粥">0</span><button class="add-btn" onclick="inc('小米粥')">＋</button>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 主食 -->
-        <div class="dish-panel" id="cat-c4" style="display:none;">
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/mifan.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">米饭</div>
-              <div class="m-desc">每份 3 两</div>
-              <div class="m-stock">库存 66</div>
-              <div class="m-buy"><span class="m-soldout"></span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('米饭')">−</button><span class="qty-num" data-name="米饭">0</span><button class="add-btn" onclick="inc('米饭')">＋</button>
-                </span>
+          <!-- 汤粥 -->
+          <div class="dish-panel" id="cat-c3" style="display:none;">
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/zicaitang.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">紫菜蛋花汤</div>
+                <div class="m-desc">晚餐供应 · 清淡鲜美</div>
+                <div class="m-meta"><span>已订 18 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price">3</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('紫菜蛋花汤')" style="visibility:hidden;">−</button><span class="st-num" data-name="紫菜蛋花汤">0</span><button class="st-btn" onclick="inc('紫菜蛋花汤')">＋</button>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/xiaomizhou.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">小米粥</div>
+                <div class="m-desc">早餐供应 · 养胃</div>
+                <div class="m-meta"><span>已订 9 份</span><span class="stock-low">仅剩 8 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price">2</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('小米粥')" style="visibility:hidden;">−</button><span class="st-num" data-name="小米粥">0</span><button class="st-btn" onclick="inc('小米粥')">＋</button>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="m-dish">
-            <img class="m-img" src="../assets/img/baozi.jpg" alt="">
-            <div class="m-info">
-              <div class="m-name">肉包</div>
-              <div class="m-desc">早餐供应 · 鲜肉馅</div>
-              <div class="m-stock">库存 40</div>
-              <div class="m-buy"><span class="m-soldout"></span>
-                <span>
-                  <button class="add-btn minus" onclick="dec('肉包')">−</button><span class="qty-num" data-name="肉包">0</span><button class="add-btn" onclick="inc('肉包')">＋</button>
-                </span>
+
+          <!-- 主食 -->
+          <div class="dish-panel" id="cat-c4" style="display:none;">
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/mifan.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">米饭</div>
+                <div class="m-desc">每份 3 两 · 东北大米</div>
+                <div class="m-meta"><span>已订 54 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price">1.5</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('米饭')" style="visibility:hidden;">−</button><span class="st-num" data-name="米饭">0</span><button class="st-btn" onclick="inc('米饭')">＋</button>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="m-dish">
+              <img class="m-img" src="../assets/img/baozi.jpg" alt="">
+              <div class="m-info">
+                <div class="m-name">肉包</div>
+                <div class="m-desc">早餐供应 · 鲜肉馅</div>
+                <div class="m-meta"><span>已订 11 份</span></div>
+                <div class="m-buy">
+                  <span class="m-price">2.5</span>
+                  <span class="stepper">
+                    <button class="st-btn minus" onclick="dec('肉包')" style="visibility:hidden;">−</button><span class="st-num" data-name="肉包">0</span><button class="st-btn" onclick="inc('肉包')">＋</button>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- 悬浮胶囊购物车栏（深夜色） -->
+      <div class="pay-bar">
+        <span class="pb-cart" onclick="toggleCart()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5h11L16.4 20a1.6 1.6 0 0 1-1.6 1.3H9.2A1.6 1.6 0 0 1 7.6 20L6.5 8.5z"/><path d="M9.2 8.5V6.8a2.8 2.8 0 0 1 5.6 0v1.7"/></svg>
+          <span class="pb-badge" id="pbBadge">0</span>
+        </span>
+        <div class="pb-info"><span class="pb-total" id="pbTotal" style="color:rgba(255,255,255,.5);">0</span><span class="pb-unit" id="pbUnit">合计</span></div>
+        <button class="pb-go" id="pbGo" onclick="openConfirm()" disabled>未选购商品</button>
+      </div>
     </div>
 
-    <!-- 底部结算栏 -->
-    <div class="pay-bar">
-      <span class="pb-cart" onclick="toggleCart()">车<span class="pb-badge" id="pbBadge">0</span></span>
-      <div class="pb-info">已选 <b id="pbCount">0</b> 份 · 送至 3-502</div>
-      <button class="pb-go" id="pbGo" onclick="openConfirm()" disabled>立即下单</button>
-    </div>
-
+    <!-- 底部标签栏 -->
     <div class="m-tabbar">
-      <a href="home.html" class="active">点餐</a>
-      <a href="orders.html">订单</a>
+      <a href="home.html" class="active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-8 7.5A8 8 0 0 1 4 13z"/><path d="M9 9.5V8"/><path d="M12 9.5V6.5"/><path d="M15 9.5V8"/></svg>
+        点餐
+      </a>
+      <a href="orders.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21V3.5z"/><path d="M9 8.5h6"/><path d="M9 12.5h6"/></svg>
+        订单
+      </a>
+    </div>
+
+    <!-- 购物车弹出层 -->
+    <div class="cart-layer-mask" id="clMask" onclick="toggleCart()"></div>
+<div class="cart-layer" id="clLayer">
+  <div class="cl-handle"></div>
+  <div class="cl-head">
+    已选菜品
+    <span class="cl-clear" onclick="askClear()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6.5 7l1 13h9l1-13"/></svg>
+      清空
+    </span>
+  </div>
+  <div class="cl-items" id="clItems"></div>
+  <div class="cl-foot" id="clFoot" style="display:none;">
+    <span class="cf-total">共 <b class="num" id="clCount" style="font-size:14px;">0</b> 件 · 合计 <b id="clTotal">0</b></span>
+    <button class="btn btn-sm" onclick="openConfirm()">去结算</button>
+  </div>
+</div>
+
+<!-- 清空购物车二次确认 -->
+<div class="modal-mask" id="modal-clear">
+  <div class="modal">
+    <h3>清空购物车</h3>
+    <p id="clearText">确定要清空已选的菜品吗？</p>
+    <div class="m-actions">
+      <button class="btn btn-plain" data-close="modal-clear">再想想</button>
+      <button class="btn btn-danger" onclick="clearCart()">确定清空</button>
     </div>
   </div>
-
 </div>
 
-<!-- 购物车弹出层 -->
-<div class="cart-layer-mask" id="clMask" onclick="toggleCart()"></div>
-<div class="cart-layer" id="clLayer">
-  <div class="cl-head">已选菜品 <span class="cl-clear" onclick="clearCart()">清空</span></div>
-  <div class="cl-items" id="clItems"></div>
-</div>
-
-<!-- 下单确认弹窗 -->
+<!-- 下单确认弹窗（含重复下单提示） -->
 <div class="modal-mask" id="modal-confirm">
   <div class="modal">
     <h3>确认下单</h3>
-    <div id="cfItems" style="margin-bottom:12px;"></div>
-    <p style="margin-bottom:6px;">送至：<b style="color:var(--text);">3-502</b> · 午餐 11:00–12:30 配送</p>
-    <p style="margin-bottom:16px;">提交后进入备餐流程，备餐开始前可取消。</p>
+    <div id="cfItems" style="margin-bottom:10px;"></div>
+    <div style="background:var(--warn-light);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--warn);margin-bottom:6px;display:flex;gap:6px;align-items:flex-start;">
+      <span>ⓘ</span><span>今日已有待收餐订单，本次将作为新订单追加配送。</span>
+    </div>
+    <div class="kv-list" style="margin-bottom:14px;">
+      <div class="kv"><span class="k">送至</span><span class="v">3-502 · 张女士</span></div>
+      <div class="kv"><span class="k">配送时段</span><span class="v">午餐 11:00–12:30</span></div>
+      <div class="kv"><span class="k">合计</span><span class="v"><b class="num" id="cfTotal" style="font-size:18px;">0</b></span></div>
+    </div>
     <div class="m-actions">
-      <button class="btn btn-outline" data-close="modal-confirm">再想想</button>
+      <button class="btn btn-plain" data-close="modal-confirm">再想想</button>
       <button class="btn" onclick="confirmOrder()">确认下单</button>
     </div>
   </div>
 </div>
+  </div>
+</div>
 
-<script src="../assets/main.js?v=7"></script>
+<script src="../assets/main.js?v=8"></script>
 <script>
+  var PRICE = {
+    "红烧排骨": 12, "糖醋鱼": 15, "番茄蛋汤": 3,
+    "青椒肉丝": 8, "宫保鸡丁": 10,
+    "清炒时蔬": 5, "凉拌黄瓜": 4,
+    "紫菜蛋花汤": 3, "小米粥": 2,
+    "米饭": 1.5, "肉包": 2.5
+  };
   var cart = {};
 
   function switchCat(name, el) {
-    document.querySelectorAll("#catList .cat").forEach(function (a) { a.classList.remove("active"); });
+    document.querySelectorAll("#catChips .chip").forEach(function (c) { c.classList.remove("active"); });
     el.classList.add("active");
     ["hot", "c1", "c2", "c3", "c4"].forEach(function (c) {
       document.getElementById("cat-" + c).style.display = c === name ? "" : "none";
     });
   }
 
+  function fmt(n) { return String(Number(n.toFixed(2))); }
   function inc(name) { cart[name] = (cart[name] || 0) + 1; refresh(); }
   function dec(name) {
     if (!cart[name]) return;
     cart[name] -= 1; if (cart[name] <= 0) delete cart[name];
     refresh();
   }
-  function total() { var t = 0; for (var k in cart) t += cart[k]; return t; }
+  function remind(name) { toast("已设置「" + name + "」明日开餐提醒"); }
+  function count() { var t = 0; for (var k in cart) t += cart[k]; return t; }
+  function amount() { var s = 0; for (var k in cart) s += cart[k] * PRICE[k]; return s; }
 
   function refresh() {
-    // 行内数量
-    document.querySelectorAll(".qty-num").forEach(function (el) {
+    // 行内步进器：数量为 0 时隐藏减号与数字
+    document.querySelectorAll(".m-dish .st-num").forEach(function (el) {
       var n = cart[el.getAttribute("data-name")] || 0;
       el.textContent = n;
       var minus = el.previousElementSibling;
-      minus.style.visibility = n > 0 ? "visible" : "hidden";
+      var v = n > 0 ? "visible" : "hidden";
+      minus.style.visibility = v;
+      el.style.visibility = v;
     });
-    // 底部栏
-    var t = total();
-    document.getElementById("pbCount").textContent = t;
-    var b = document.getElementById("pbBadge");
-    b.textContent = t; b.style.display = t > 0 ? "block" : "none";
-    document.getElementById("pbGo").disabled = t === 0;
+    // 悬浮购物车栏
+    var t = count(), s = amount();
+    var badge = document.getElementById("pbBadge");
+    badge.textContent = t; badge.style.display = t > 0 ? "block" : "none";
+    var pbTotal = document.getElementById("pbTotal");
+    pbTotal.textContent = fmt(s);
+    pbTotal.style.color = t > 0 ? "#fff" : "rgba(255,255,255,.5)";
+    document.getElementById("pbUnit").textContent = t > 0 ? "合计" : "";
+    var go = document.getElementById("pbGo");
+    go.disabled = t === 0;
+    go.innerHTML = t === 0 ? "未选购商品" : '去结算 <span class="num">' + fmt(s) + "</span>";
     // 购物车层
-    var box = document.getElementById("clItems");
+    var box = document.getElementById("clItems"), foot = document.getElementById("clFoot");
     var names = Object.keys(cart);
     if (!names.length) {
-      box.innerHTML = '<p style="text-align:center;color:var(--text-3);font-size:12px;padding:22px 0;">未选择菜品</p>';
+      foot.style.display = "none";
+      box.innerHTML =
+        '<div class="empty-box">' +
+        '<svg width="104" height="104" viewBox="0 0 120 120">' +
+        '<circle cx="60" cy="60" r="52" fill="#FFF1E6"/>' +
+        '<ellipse cx="60" cy="92" rx="30" ry="4" fill="#FFE3CD"/>' +
+        '<path d="M45 36q3-4 0-8" stroke="#FFC9A6" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+        '<path d="M60 33q3-4 0-8" stroke="#FFC9A6" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+        '<path d="M75 36q3-4 0-8" stroke="#FFC9A6" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="60" cy="55" rx="26" ry="11" fill="#FFF7F0"/>' +
+        '<rect x="26" y="62" width="68" height="9" rx="4.5" fill="#E85A1F"/>' +
+        '<path d="M32 71a28 28 0 0 0 56 0z" fill="#FF6B2C"/>' +
+        '<circle cx="50" cy="79" r="2.6" fill="#2E2E3A"/><circle cx="70" cy="79" r="2.6" fill="#2E2E3A"/>' +
+        '<path d="M54 84q6 5 12 0" stroke="#2E2E3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="43" cy="82" rx="3.4" ry="2" fill="#FFB88C"/><ellipse cx="77" cy="82" rx="3.4" ry="2" fill="#FFB88C"/>' +
+        "</svg>" +
+        '<div class="eb-title">肚子饿了？先挑两道菜吧</div>' +
+        '<div class="eb-sub">选好菜点击右下角「＋」加入购物车</div>' +
+        '<button class="eb-btn" onclick="toggleCart()">去挑菜</button>' +
+        "</div>";
     } else {
+      foot.style.display = "flex";
       var h = "";
       names.forEach(function (n) {
-        h += '<div class="line-item"><div class="li-main" style="font-weight:400;">' + n + '</div>'
-            + '<span><button class="add-btn minus" onclick="dec(\'' + n + '\')">−</button>'
-            + '<span class="qty-num">' + cart[n] + '</span>'
-            + '<button class="add-btn" onclick="inc(\'' + n + '\')">＋</button></span></div>';
+        h += '<div class="line-item"><div><div class="li-main" style="font-weight:500;">' + n + '</div>'
+          + '<div class="li-sub"><span class="num" style="color:var(--brand);">¥' + fmt(PRICE[n]) + "</span> / 份</div></div>"
+          + '<span class="stepper pill">'
+          + '<button class="st-btn minus" onclick="dec(\'' + n + '\')">−</button>'
+          + '<span class="st-num">' + cart[n] + "</span>"
+          + '<button class="st-btn" onclick="inc(\'' + n + '\')">＋</button></span></div>';
       });
       box.innerHTML = h;
     }
+    document.getElementById("clCount").textContent = t;
+    document.getElementById("clTotal").textContent = fmt(s);
   }
 
   function toggleCart() {
-    var l = document.getElementById("clLayer"), m = document.getElementById("clMask");
-    l.classList.toggle("open"); m.classList.toggle("show");
+    document.getElementById("clLayer").classList.toggle("open");
+    document.getElementById("clMask").classList.toggle("show");
   }
-  function clearCart() { cart = {}; refresh(); }
+  function askClear() {
+    var t = count();
+    if (!t) { toast("购物车已经是空的啦"); return; }
+    document.getElementById("clearText").textContent = "已选 " + t + " 份菜品，清空后需要重新挑选。";
+    showModal("modal-clear");
+  }
+  function clearCart() {
+    cart = {}; refresh();
+    hideModal("modal-clear");
+    toast("购物车已清空");
+  }
 
-  /* 立即下单：先弹确认窗，确认后才生成订单 */
+  /* 立即下单：先弹确认窗（含重复下单追加提示），确认后进入成功页 */
   function openConfirm() {
-    if (!total()) return;
-    // 收起购物车层（如开着）
+    if (!count()) return;
     document.getElementById("clLayer").classList.remove("open");
     document.getElementById("clMask").classList.remove("show");
-    // 汇总已选菜品
     var h = "";
     Object.keys(cart).forEach(function (n) {
-      h += '<div class="od-dish" style="margin:4px 0;">' + n + ' × ' + cart[n] + '</div>';
+      h += '<div class="od-dish" style="margin:4px 0;">' + n + " × " + cart[n] + "</div>";
     });
-    h += '<div class="od-no" style="padding:4px 9px 0;">共 ' + total() + ' 份</div>';
     document.getElementById("cfItems").innerHTML = h;
+    document.getElementById("cfTotal").textContent = fmt(amount());
     showModal("modal-confirm");
   }
   function confirmOrder() {
     hideModal("modal-confirm");
     cart = {}; refresh();
-    toast("下单成功");
-    setTimeout(function () { location.href = "orders.html"; }, 700);
+    setTimeout(function () { location.href = "success.html"; }, 300);
   }
+
+  /* 菜品骨架屏：先骨架后内容（禁止转圈菊花） */
+  setTimeout(function () {
+    document.getElementById("dishSk").style.display = "none";
+    document.getElementById("dishReal").style.display = "block";
+  }, 750);
+
   refresh();
 </script>
 </body>

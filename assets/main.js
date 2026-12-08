@@ -1,7 +1,7 @@
 /* 周转房点餐系统原型 — 公共交互 */
 /* 注意：原型为静态演示，所有数据为示意，不连接后端 */
 
-function toast(msg) {
+function toast(msg, type) {
   var t = document.getElementById("toast");
   if (!t) {
     t = document.createElement("div");
@@ -9,6 +9,7 @@ function toast(msg) {
     document.body.appendChild(t);
   }
   t.textContent = msg;
+  t.className = type === "err" ? "err" : "";
   t.style.display = "block";
   clearTimeout(t._timer);
   t._timer = setTimeout(function () { t.style.display = "none"; }, 2200);

@@ -3,84 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>配送员端 · 任务列表 — 周转房点餐系统</title>
-<link rel="stylesheet" href="../assets/style.css?v=7">
+<title>配送任务 · 配送员端</title>
+<link rel="stylesheet" href="../assets/mobile.css?v=1">
 </head>
 <body>
 <div class="phone-wrap">
   <div class="phone">
-    <div class="m-header">
-      <span>配送任务</span>
-      <a class="hdr-link" href="login.html">王师傅 ▾</a>
+
+    <!-- iOS 状态栏 -->
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <span class="sb-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1F1F1F"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1F1F1F"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1F1F1F"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1F1F1F"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 4.5C2.9 2.8 5.3 1.8 8 1.8s5.1 1 7 2.7" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 7.2C4.7 6 6.3 5.3 8 5.3s3.3.7 4.6 1.9" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10" r="1.4" fill="#1F1F1F"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#1F1F1F" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#1F1F1F"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1F1F1F" fill-opacity=".4"/></svg>
+      </span>
     </div>
-    <div class="m-body">
-      <div class="banner">
-        <div class="b-title">今日午餐 · 已指派 2 块任务</div>
-        <div class="b-sub">共 12 户 / 18 份 · 已送达 2 户</div>
+
+    <!-- 导航栏 -->
+    <div class="m-header">
+      <span class="m-side"></span>
+      <span class="m-title">配送任务</span>
+      <a class="hdr-user" href="login.html"><span class="u-dot">王</span>王师傅</a>
+    </div>
+
+    <div class="m-body scroll">
+      <!-- 今日概况 -->
+      <div class="store-bar">
+        <div style="min-width:0;">
+          <div class="st-name">今日午餐 <span class="st-open">配送 11:00–12:30</span></div>
+          <div class="st-sub">已指派 2 条线路 · 共 12 户 / 18 份</div>
+        </div>
+        <div class="st-right">
+          <span class="slot-tag">已送达 2 户</span>
+          <div class="slot-tip">当前 11:52</div>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">午餐-A2 · 2 号楼 1–2 单元 <span class="tag tag-blue">配送中</span></div>
+      <!-- 任务卡：配送中 -->
+      <div class="task-card">
+        <div class="card-title">午餐-A2 · 2 号楼 1–2 单元 <span class="tag tag-brand">配送中</span></div>
         <div class="line-item">
           <div>
             <div class="li-main">2-301 · 赵阿姨</div>
             <div class="li-sub">糖醋鱼 ×1、番茄蛋汤 ×1 · 备注：放门口</div>
           </div>
-          <div><button class="btn btn-sm btn-outline" onclick="showModal('modal-fail')">送达失败</button></div>
+          <button class="btn btn-sm btn-danger-outline" onclick="showModal('modal-fail')">送达失败</button>
         </div>
         <div class="line-item">
           <div>
             <div class="li-main">2-402 · 吴先生</div>
             <div class="li-sub">清炒时蔬 ×1、番茄蛋汤 ×1</div>
           </div>
-          <div><button class="btn btn-sm" onclick="location.href='confirm.html?room=2-402'">去送达</button></div>
+          <button class="btn btn-sm" onclick="location.href='confirm.html?room=2-402'">去送达</button>
         </div>
         <div class="line-item">
           <div>
             <div class="li-main">2-101 · 郑女士</div>
-            <div class="li-sub">红烧排骨 ×1</div>
+            <div class="li-sub">红烧排骨 ×1、米饭 ×1</div>
           </div>
-          <div><button class="btn btn-sm" onclick="location.href='confirm.html?room=2-101'">去送达</button></div>
+          <button class="btn btn-sm" onclick="location.href='confirm.html?room=2-101'">去送达</button>
         </div>
         <div class="line-item">
           <div>
-            <div class="li-main">2-202 · 已送达 2 户</div>
+            <div class="li-main">2-202 · 已送达</div>
             <div class="li-sub">11:52 送达 · 拍照留痕 ✓</div>
           </div>
           <span class="tag tag-green">完成</span>
         </div>
       </div>
 
-      <div class="card">
+      <!-- 任务卡：待接单 -->
+      <div class="task-card">
         <div class="card-title">午餐-B3 · 3 号楼 3 单元 <span class="tag tag-gray">待接单</span></div>
-        <div class="li-sub" style="margin-bottom:10px;">4 户 / 6 份 · 午餐 11:00–12:30 配送</div>
-        <button class="btn btn-block" onclick="toast('已接单，任务转为配送中')">接单</button>
+        <div class="task-sub" style="margin-bottom:12px;">4 户 / 6 份 · 午餐 11:00–12:30 配送</div>
+        <button class="btn btn-block" onclick="takeOrder()">接 单</button>
       </div>
-
     </div>
+
+    <!-- 底部标签栏 -->
     <div class="m-tabbar">
-      <a href="tasks.html" class="active">任务</a>
-      <a href="history.html">历史</a>
+      <a href="tasks.html" class="active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l3-9h9l2.5 5.5L21 10v6h-3"/><path d="M3 16h15v3H3v-3z"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg>
+        任务
+      </a>
+      <a href="history.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        历史
+      </a>
     </div>
-  </div>
 
-</div>
-
-<div class="modal-mask" id="modal-fail">
+    <!-- 送达失败上报 -->
+    <div class="modal-mask" id="modal-fail">
   <div class="modal">
     <h3>送达失败上报</h3>
-    <p>房间：2-301（赵阿姨）</p>
-    <div class="form-item"><label>失败原因</label>
+    <p style="text-align:left;">房间：2-301（赵阿姨）</p>
+    <div class="form-item">
+      <label>失败原因</label>
       <select><option>无人应门</option><option>住户拒收</option><option>地址异常</option><option>其他</option></select>
     </div>
-    <div class="form-item"><label>情况说明</label><textarea rows="2" placeholder="如：敲门无人，已电话留言"></textarea></div>
+    <div class="form-item" id="failReason">
+      <label>情况说明</label>
+      <textarea rows="2" id="failText" placeholder="如：敲门无人，已电话留言"></textarea>
+      <div class="form-err">请填写情况说明，便于管理员跟进</div>
+    </div>
     <div class="m-actions">
-      <button class="btn btn-outline" data-close="modal-fail">取消</button>
-      <button class="btn btn-danger" onclick="hideModal('modal-fail');toast('异常已上报，等待管理员处理')">上报</button>
+      <button class="btn btn-plain" data-close="modal-fail">取消</button>
+      <button class="btn btn-danger" onclick="reportFail()">上报</button>
     </div>
   </div>
 </div>
+  </div>
+</div>
 
-<script src="../assets/main.js?v=7"></script>
+<script src="../assets/main.js?v=8"></script>
+<script>
+  function takeOrder() { toast("已接单，任务转为配送中"); }
+  /* 上报校验：情况说明必填 */
+  function reportFail() {
+    var ok = document.getElementById("failText").value.trim().length > 0;
+    document.getElementById("failReason").classList.toggle("error", !ok);
+    if (!ok) { toast("请填写情况说明", "err"); return; }
+    hideModal("modal-fail");
+    toast("异常已上报，等待管理员处理");
+  }
+</script>
 </body>
 </html>

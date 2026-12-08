@@ -4,52 +4,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>餐饮管理端 · 新增菜品</title>
-<link rel="stylesheet" href="../assets/style.css?v=7">
+<link rel="stylesheet" href="../assets/mobile.css?v=2">
 </head>
 <body>
 <div class="phone-wrap">
   <div class="phone">
-    <div class="m-header">
-      <a class="back" href="dishes.html">‹ 返回</a>
-      <span>新增菜品</span>
-      <span class="m-sub">12月8日</span>
+
+    <!-- iOS 状态栏 -->
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <span class="sb-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1F1F1F"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1F1F1F"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1F1F1F"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1F1F1F"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 4.5C2.9 2.8 5.3 1.8 8 1.8s5.1 1 7 2.7" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 7.2C4.7 6 6.3 5.3 8 5.3s3.3.7 4.6 1.9" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10" r="1.4" fill="#1F1F1F"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#1F1F1F" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#1F1F1F"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1F1F1F" fill-opacity=".4"/></svg>
+      </span>
     </div>
-    <div class="m-body">
-      <div class="card" style="text-align:center;padding:20px;">
-        <div class="dish-img" style="height:130px;width:130px;margin:0 auto 10px;flex-direction:column;border-radius:12px;">
-          <div style="font-size:13px;color:var(--text-2);">＋ 拍照 / 选图</div>
-                  </div>
-        <div style="font-size:12px;color:var(--text-secondary);">建议横版实拍图</div>
+
+    <!-- 导航栏 -->
+    <div class="m-header">
+      <a class="back" href="dishes.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        返回
+      </a>
+      <span class="m-title">新增菜品</span>
+      <span class="m-side">12月8日</span>
+    </div>
+
+    <div class="m-body scroll">
+      <!-- 拍照上传 -->
+      <div class="card" style="padding:18px;">
+        <div class="photo-box" id="photoBox" style="height:150px;" onclick="takePhoto(this)">
+          <span class="pb-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.4"/></svg>
+          </span>
+          ＋ 拍照 / 选图
+        </div>
+        <div class="form-tip" style="text-align:center;">建议 45° 横版实拍图 · 暖光背景干净，住户端食欲感更强</div>
       </div>
 
+      <!-- 表单 -->
       <div class="card">
         <div class="form-item">
           <label>菜品名称 *</label>
-          <input type="text" placeholder="请输入菜品名称">
+          <input type="text" id="dishName" placeholder="请输入菜品名称">
+          <div class="form-err">请输入菜品名称</div>
         </div>
         <div class="form-item">
           <label>所属餐次 *</label>
-          <div class="seg" style="margin-bottom:0;">
+          <div class="seg" style="margin-bottom:0;" id="segMeal">
             <a>早餐</a>
             <a class="active">午餐</a>
             <a>晚餐</a>
           </div>
         </div>
-        <div class="form-item">
-          <label>供应份数</label>
-          <input type="number" placeholder="默认 30">
+        <div class="form-row">
+          <div class="form-item" id="priceItem">
+            <label>售价（元）*</label>
+            <input type="number" id="dishPrice" placeholder="如 12">
+            <div class="form-err">请输入售价</div>
+          </div>
+          <div class="form-item">
+            <label>供应份数</label>
+            <input type="number" placeholder="默认 30">
+          </div>
         </div>
         <div class="form-item" style="margin-bottom:0;">
-          <label>简介（选填）</label>
-          <input type="text" placeholder="口味、主要食材">
+          <label>一句话卖点（选填）</label>
+          <input type="text" placeholder="口味、主要食材，如：酱香入味 · 附米饭一份">
         </div>
       </div>
 
-      <button class="btn btn-block" onclick="toast('已加入今日午餐菜单');setTimeout(function(){location.href='dishes.html';},800)">保存并上架</button>
+      <button class="btn btn-block" style="margin-top:4px;" onclick="saveDish()">保存并上架</button>
+      <p class="form-tip" style="text-align:center;margin-top:12px;">上架后立即同步至住户端今日菜单</p>
     </div>
   </div>
-
 </div>
-<script src="../assets/main.js?v=7"></script>
+
+<script src="../assets/main.js?v=8"></script>
+<script>
+  /* 餐次分段选中态 */
+  document.querySelectorAll("#segMeal a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      document.querySelectorAll("#segMeal a").forEach(function (x) { x.classList.remove("active"); });
+      a.classList.add("active");
+    });
+  });
+  /* 拍照上传演示 */
+  function takePhoto(box) {
+    box.innerHTML = '<span class="pb-ico" style="background:var(--green-light);color:var(--green);">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>' +
+      '已选取 IMG_20261208_0941.jpg';
+    box.style.borderColor = "var(--green)";
+    toast("图片已添加");
+  }
+  /* 保存校验：名称、售价必填 */
+  function saveDish() {
+    var nameOk = document.getElementById("dishName").value.trim().length > 0;
+    var priceOk = document.getElementById("dishPrice").value.trim().length > 0;
+    document.getElementById("dishName").closest(".form-item").classList.toggle("error", !nameOk);
+    document.getElementById("priceItem").classList.toggle("error", !priceOk);
+    if (!nameOk) { toast("请输入菜品名称", "err"); return; }
+    if (!priceOk) { toast("请输入售价", "err"); return; }
+    toast("已加入今日午餐菜单");
+    setTimeout(function () { location.href = "dishes.html"; }, 800);
+  }
+  document.querySelectorAll(".form-item input").forEach(function (inp) {
+    inp.addEventListener("input", function () { inp.closest(".form-item").classList.remove("error"); });
+  });
+</script>
 </body>
 </html>

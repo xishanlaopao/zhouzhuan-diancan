@@ -3,52 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>配送员端 · 历史记录 — 周转房点餐系统</title>
-<link rel="stylesheet" href="../assets/style.css?v=7">
+<title>历史任务 · 配送员端</title>
+<link rel="stylesheet" href="../assets/mobile.css?v=1">
 </head>
 <body>
 <div class="phone-wrap">
   <div class="phone">
-    <div class="m-header">
-      <a class="back" href="tasks.html">‹ 返回</a>
-      <span>历史任务</span>
-      <span class="m-sub">王师傅</span>
+
+    <!-- iOS 状态栏 -->
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <span class="sb-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1F1F1F"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1F1F1F"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1F1F1F"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1F1F1F"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 4.5C2.9 2.8 5.3 1.8 8 1.8s5.1 1 7 2.7" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 7.2C4.7 6 6.3 5.3 8 5.3s3.3.7 4.6 1.9" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10" r="1.4" fill="#1F1F1F"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#1F1F1F" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#1F1F1F"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1F1F1F" fill-opacity=".4"/></svg>
+      </span>
     </div>
-    <div class="m-body">
+
+    <!-- 导航栏 -->
+    <div class="m-header">
+      <a class="back" href="tasks.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        返回
+      </a>
+      <span class="m-title">历史任务</span>
+      <span class="m-side">王师傅</span>
+    </div>
+
+    <div class="m-body scroll">
+      <!-- 日期胶囊 -->
       <div class="datebar">
-        <span class="d-cell active">12/8</span>
-        <span class="d-cell">12/7</span>
-        <span class="d-cell">12/5</span>
-        <span class="d-cell">12/4</span>
+        <span class="d-cell active" onclick="pickDate(this)">12/8</span>
+        <span class="d-cell" onclick="pickDate(this)">12/7</span>
+        <span class="d-cell" onclick="pickDate(this)">12/5</span>
+        <span class="d-cell" onclick="pickDate(this)">12/4</span>
       </div>
 
-      <div class="card">
+      <div class="task-card">
         <div class="card-title">12/8 早餐-A1 · 1 号楼 <span class="tag tag-green">已完成</span></div>
-        <div class="li-sub">6 户 / 9 份 · 08:05–08:24 完成</div>
-        <div class="li-sub">送达照片 ×6 · 备注 ×1 · 无异常</div>
+        <div class="task-sub">6 户 / 9 份 · 08:05–08:24 完成</div>
+        <div class="task-sub">送达照片 ×6 · 备注 ×1 · 无异常</div>
       </div>
-      <div class="card">
+      <div class="task-card">
         <div class="card-title">12/7 晚餐-B1 · 3 号楼 <span class="tag tag-green">已完成</span></div>
-        <div class="li-sub">9 户 / 13 份 · 18:10–18:58 完成</div>
-        <div class="li-sub">送达照片 ×9 · 异常 0</div>
+        <div class="task-sub">9 户 / 13 份 · 18:10–18:58 完成</div>
+        <div class="task-sub">送达照片 ×9 · 异常 0</div>
       </div>
-      <div class="card">
+      <div class="task-card">
         <div class="card-title">12/7 午餐-A2 · 2 号楼 <span class="tag tag-green">已完成</span></div>
-        <div class="li-sub">4 户 / 6 份 · 11:32–11:58 完成</div>
-        <div class="li-sub">送达照片 ×4 · 异常 0</div>
+        <div class="task-sub">4 户 / 6 份 · 11:32–11:58 完成</div>
+        <div class="task-sub">送达照片 ×4 · 异常 0</div>
       </div>
-      <div class="card">
+      <div class="task-card">
         <div class="card-title">12/5 午餐-C2 · 2 号楼 <span class="tag tag-gray">已完结</span></div>
-        <div class="li-sub">含 1 笔异常：无人应门，管理员联系改约后送达</div>
+        <div class="task-sub">含 1 笔异常：无人应门，管理员联系改约后送达</div>
       </div>
     </div>
+
+    <!-- 底部标签栏 -->
     <div class="m-tabbar">
-      <a href="tasks.html">任务</a>
-      <a href="history.html" class="active">历史</a>
+      <a href="tasks.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l3-9h9l2.5 5.5L21 10v6h-3"/><path d="M3 16h15v3H3v-3z"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg>
+        任务
+      </a>
+      <a href="history.html" class="active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        历史
+      </a>
     </div>
   </div>
-
 </div>
-<script src="../assets/main.js?v=7"></script>
+
+<script src="../assets/main.js?v=8"></script>
+<script>
+  function pickDate(el) {
+    document.querySelectorAll(".datebar .d-cell").forEach(function (d) { d.classList.remove("active"); });
+    el.classList.add("active");
+  }
+</script>
 </body>
 </html>
