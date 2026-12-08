@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配送员端 · 任务列表 — 周转房点餐系统</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="m-header">
+      <span>配送任务</span>
+      <a class="hdr-link" href="login.html">王师傅 ▾</a>
+    </div>
+    <div class="m-body">
+      <div class="banner">
+        <div class="b-title">今日午餐 · 已指派 2 块任务</div>
+        <div class="b-sub">共 12 户 / 18 份 · 已送达 2 户</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">午餐-A2 · 2 号楼 1–2 单元 <span class="tag tag-blue">配送中</span></div>
+        <div class="line-item">
+          <div>
+            <div class="li-main">2-301 · 赵阿姨</div>
+            <div class="li-sub">糖醋鱼 ×1、番茄蛋汤 ×1 · 备注：放门口</div>
+          </div>
+          <div><button class="btn btn-sm btn-outline" onclick="showModal('modal-fail')">送达失败</button></div>
+        </div>
+        <div class="line-item">
+          <div>
+            <div class="li-main">2-402 · 吴先生</div>
+            <div class="li-sub">清炒时蔬 ×1、番茄蛋汤 ×1</div>
+          </div>
+          <div><button class="btn btn-sm" onclick="location.href='confirm.html?room=2-402'">去送达</button></div>
+        </div>
+        <div class="line-item">
+          <div>
+            <div class="li-main">2-101 · 郑女士</div>
+            <div class="li-sub">红烧排骨 ×1</div>
+          </div>
+          <div><button class="btn btn-sm" onclick="location.href='confirm.html?room=2-101'">去送达</button></div>
+        </div>
+        <div class="line-item">
+          <div>
+            <div class="li-main">2-202 · 已送达 2 户</div>
+            <div class="li-sub">11:52 送达 · 拍照留痕 ✓</div>
+          </div>
+          <span class="tag tag-green">完成</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">午餐-B3 · 3 号楼 3 单元 <span class="tag tag-gray">待接单</span></div>
+        <div class="li-sub" style="margin-bottom:10px;">4 户 / 6 份 · 午餐 11:00–12:30 配送</div>
+        <button class="btn btn-block" onclick="toast('已接单，任务转为配送中')">接单</button>
+      </div>
+
+    </div>
+    <div class="m-tabbar">
+      <a href="tasks.html" class="active">任务</a>
+      <a href="history.html">历史</a>
+    </div>
+  </div>
+  <div class="phone-note">
+    <h2>页面说明：配送任务列表</h2>
+    <ul>
+      <li>显示被指派的配送任务块（楼栋/房间/菜品/份数/餐次），支持按餐次与状态筛选。</li>
+      <li>「接单」后任务转为配送中；逐户「去送达」完成核销。</li>
+      <li>送达失败可上报异常，转管理员处理。</li>
+    </ul>
+    <p><a href="../index.html">← 返回原型总览</a></p>
+  </div>
+</div>
+
+<div class="modal-mask" id="modal-fail">
+  <div class="modal">
+    <h3>送达失败上报</h3>
+    <p>房间：2-301（赵阿姨）</p>
+    <div class="form-item"><label>失败原因</label>
+      <select><option>无人应门</option><option>住户拒收</option><option>地址异常</option><option>其他</option></select>
+    </div>
+    <div class="form-item"><label>情况说明</label><textarea rows="2" placeholder="如：敲门无人，已电话留言"></textarea></div>
+    <div class="m-actions">
+      <button class="btn btn-outline" data-close="modal-fail">取消</button>
+      <button class="btn btn-danger" onclick="hideModal('modal-fail');toast('异常已上报，等待管理员处理（演示）')">上报</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/main.js?v=7"></script>
+</body>
+</html>

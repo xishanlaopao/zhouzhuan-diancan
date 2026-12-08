@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>餐饮管理端 · 当日菜品</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<style>
+  .dish-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .d2-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; position: relative; }
+  .d2-card .d2-img { width: 100%; height: 92px; object-fit: cover; display: block; }
+  .d2-card .d2-body { padding: 9px 10px 11px; }
+  .d2-card .d2-name { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .d2-card .d2-stock { font-size: 11px; color: var(--text-secondary); margin: 3px 0 7px; }
+  .d2-card .d2-ops { display: flex; gap: 5px; }
+  .d2-card .d2-ops button { flex: 1; min-width: 0; padding: 5px 2px; font-size: 11px; border-radius: 5px; border: 1px solid var(--border); background: #fff; color: var(--text-secondary); cursor: pointer; font-family: inherit; }
+  .d2-card .d2-ops button.warn { color: var(--warning); border-color: var(--warning); }
+  .d2-card .d2-ops button.off-b { color: var(--danger); border-color: var(--danger); }
+  .d2-card.off { opacity: .55; }
+  .d2-sold-stamp {
+    position: absolute; top: 30px; left: 50%; transform: translateX(-50%) rotate(-14deg);
+    border: 2px solid rgba(90,90,90,.85); color: rgba(90,90,90,.85);
+    font-size: 16px; font-weight: bold; letter-spacing: 3px;
+    padding: 1px 10px; border-radius: 5px; background: rgba(255,255,255,.25);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="m-header">
+      <span>当日菜品 · 12月8日</span>
+      <a class="hdr-link" href="dish-edit.html" style="color:var(--primary);font-weight:600;">＋ 新增</a>
+    </div>
+    <div class="m-body">
+      <!-- 早/中/晚 分段控件 -->
+      <div class="seg" id="segMeal">
+        <a class="active" onclick="switchMeal('lunch', this)">午餐 <span class="s-count">4</span></a>
+        <a onclick="switchMeal('breakfast', this)">早餐 <span class="s-count">3</span></a>
+        <a onclick="switchMeal('dinner', this)">晚餐 <span class="s-count">3</span></a>
+      </div>
+
+      <!-- 午餐 -->
+      <div class="meal-panel" id="meal-lunch">
+        <div class="dish-grid2">
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/paigu.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">红烧排骨</div>
+              <div class="d2-stock">库存：28/30 份 · 26 户</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/shishu.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">清炒时蔬</div>
+              <div class="d2-stock">库存：15/40 份 · 15 户</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+          <div class="d2-card off">
+            <img class="d2-img" src="assets/img/tangcuyu.jpg" alt="">
+            <div class="d2-sold-stamp">已售罄</div>
+            <div class="d2-body">
+              <div class="d2-name">糖醋鱼</div>
+              <div class="d2-stock">库存：20/20 份 · 18 户</div>
+              <div class="d2-ops">
+                <button onclick="toast('已恢复供应')">恢复</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+              </div>
+            </div>
+          </div>
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/fanqietang.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">番茄蛋汤</div>
+              <div class="d2-stock">库存：23 份 · 23 户</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 早餐 -->
+      <div class="meal-panel" id="meal-breakfast" style="display:none;">
+        <div class="dish-grid2">
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/baozi.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">肉包</div>
+              <div class="d2-stock">库存：40/60 份 · 34 户</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/xiaomizhou.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">小米粥</div>
+              <div class="d2-stock">库存：充足</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/jidan.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">水煮蛋</div>
+              <div class="d2-stock">库存：充足</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 晚餐 -->
+      <div class="meal-panel" id="meal-dinner" style="display:none;">
+        <div class="dish-grid2">
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/qingjiao.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">青椒肉丝</div>
+              <div class="d2-stock">库存：28/30 份 · 未开餐</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/baicai.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">醋溜白菜</div>
+              <div class="d2-stock">库存：充足 · 未开餐</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+          <div class="d2-card">
+            <img class="d2-img" src="assets/img/zicaitang.jpg" alt="">
+            <div class="d2-body">
+              <div class="d2-name">紫菜蛋花汤</div>
+              <div class="d2-stock">库存：充足 · 未开餐</div>
+              <div class="d2-ops">
+                <button class="" style="color:var(--primary-dark);" onclick="toast('已标记售罄')">售罄</button>
+                <button class="" style="color:var(--danger);" onclick="toast('已下架，住户端同步置灰')">下架</button>
+                <button onclick="toast('打开编辑')">编辑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-tabbar">
+      <a href="dashboard.html">工作台</a>
+      <a href="dishes.html" class="active">菜品</a>
+      <a href="orders.html">订单</a>
+      <a href="delivery.html">配送</a>
+    </div>
+  </div>
+  <div class="phone-note">
+    <h2>页面说明：当日菜品</h2>
+    <ul>
+      <li>只管理<b>当天</b>三餐：顶部分段控件切早/中/晚，数字为菜品数。</li>
+      <li>每张卡片：照片 + 库存/订户数 + <b>售罄 / 下架 / 编辑</b>快捷操作。</li>
+      <li>右下角 ＋ 进入独立的新增菜品页。</li>
+    </ul>
+    <p><a href="../index.html">← 返回原型总览</a></p>
+  </div>
+</div>
+<script src="assets/main.js?v=7"></script>
+<script>
+  function switchMeal(name, el) {
+    document.querySelectorAll("#segMeal a").forEach(function (a) { a.classList.remove("active"); });
+    el.classList.add("active");
+    ["lunch", "breakfast", "dinner"].forEach(function (m) {
+      document.getElementById("meal-" + m).style.display = m === name ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

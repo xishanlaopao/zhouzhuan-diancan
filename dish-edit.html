@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>餐饮管理端 · 新增菜品</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="m-header">
+      <a class="back" href="dishes.html">‹ 返回</a>
+      <span>新增菜品</span>
+      <span class="m-sub">12月8日</span>
+    </div>
+    <div class="m-body">
+      <div class="card" style="text-align:center;padding:20px;">
+        <div class="dish-img" style="height:130px;width:130px;margin:0 auto 10px;flex-direction:column;border-radius:12px;">
+          <div style="font-size:13px;color:var(--text-2);">＋ 拍照 / 选图</div>
+                  </div>
+        <div style="font-size:12px;color:var(--text-secondary);">建议横版实拍图</div>
+      </div>
+
+      <div class="card">
+        <div class="form-item">
+          <label>菜品名称 *</label>
+          <input type="text" placeholder="请输入菜品名称">
+        </div>
+        <div class="form-item">
+          <label>所属餐次 *</label>
+          <div class="seg" style="margin-bottom:0;">
+            <a>早餐</a>
+            <a class="active">午餐</a>
+            <a>晚餐</a>
+          </div>
+        </div>
+        <div class="form-item">
+          <label>供应份数</label>
+          <input type="number" placeholder="默认 30">
+        </div>
+        <div class="form-item" style="margin-bottom:0;">
+          <label>简介（选填）</label>
+          <input type="text" placeholder="口味、主要食材">
+        </div>
+      </div>
+
+      <button class="btn btn-block" onclick="toast('已加入今日午餐菜单');setTimeout(function(){location.href='dishes.html';},800)">保存并上架</button>
+    </div>
+  </div>
+  <div class="phone-note">
+    <h2>页面说明：新增菜品（独立页）</h2>
+    <ul>
+      <li>拍照 + 名称 + 餐次 + 份数，四步完成上架。</li>
+      <li>保存后进入当日对应餐次菜单，住户端同步可见。</li>
+    </ul>
+    <p><a href="../index.html">← 返回原型总览</a></p>
+  </div>
+</div>
+<script src="assets/main.js?v=7"></script>
+</body>
+</html>

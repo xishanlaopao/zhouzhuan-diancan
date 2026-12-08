@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>餐饮管理端 · 工作台</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="m-header">
+      <span>餐饮管理端</span>
+      <a class="hdr-link" href="../index.html">李经理 ▾</a>
+    </div>
+    <div class="m-body">
+      <div class="banner">
+        <div class="b-title">12月8日 周一</div>
+        <div class="b-sub">午餐供应中 · 13:00 截单</div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="st"><b>86</b><span>订单</span></div>
+        <div class="st"><b>212</b><span>份数</span></div>
+        <div class="st"><b style="color:var(--warning)">3</b><span>待指派</span></div>
+        <div class="st"><b style="color:var(--success)">71</b><span>已送达</span></div>
+      </div>
+
+      <div class="m-section-title">快捷操作</div>
+      <div class="quick-grid">
+        <a href="dishes.html"><span class="q-name" style="font-size:13px;">菜品管理</span></a>
+        <a href="dish-edit.html"><span class="q-name" style="font-size:13px;">新增菜品</span></a>
+        <a href="orders.html"><span class="q-name" style="font-size:13px;">订单明细</span></a>
+        <a href="delivery.html"><span class="q-name" style="font-size:13px;">配送指派</span></a>
+      </div>
+
+      <div class="m-section-title">今日午餐 · 备餐汇总</div>
+      <div class="card">
+        <div class="line-item">
+          <div><div class="li-main">红烧排骨</div><div class="li-sub">26 户 · 28/30 份</div></div>
+          <button class="btn btn-sm btn-outline" onclick="toast('已标记售罄')">标记售罄</button>
+        </div>
+        <div class="line-item">
+          <div><div class="li-main">糖醋鱼</div><div class="li-sub">18 户 · 20/20 份</div></div>
+          <span class="tag tag-orange">售罄</span>
+        </div>
+        <div class="line-item">
+          <div><div class="li-main">番茄蛋汤</div><div class="li-sub">23 户 · 23 份</div></div>
+          <button class="btn btn-sm btn-outline" onclick="toast('已标记售罄')">标记售罄</button>
+        </div>
+      </div>
+    </div>
+    <div class="m-tabbar">
+      <a href="dashboard.html" class="active">工作台</a>
+      <a href="dishes.html">菜品</a>
+      <a href="orders.html">订单</a>
+      <a href="delivery.html">配送</a>
+    </div>
+  </div>
+  <div class="phone-note">
+    <h2>页面说明：工作台</h2>
+    <ul>
+      <li>当日核心数据一行呈现，下方四个快捷操作直达高频操作。</li>
+      <li>备餐汇总仅展示当前餐次，可直接「标记售罄」。</li>
+      <li>底部四页签：工作台 / 菜品 / 订单 / 配送（排餐已并入菜品页）。</li>
+    </ul>
+    <p><a href="../index.html">← 返回原型总览</a></p>
+  </div>
+</div>
+<script src="assets/main.js?v=7"></script>
+</body>
+</html>

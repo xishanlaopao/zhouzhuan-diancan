@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周转房点餐系统 · 数据大屏</title>
+<style>
+  :root {
+    --db-bg: #07122b;
+    --db-panel: rgba(20, 45, 90, 0.55);
+    --db-line: rgba(64, 140, 230, 0.35);
+    --db-blue: #3aa0ff;
+    --db-cyan: #36d3e8;
+    --db-orange: #ffa940;
+    --db-green: #52e0a0;
+    --db-text: #d8e8fb;
+    --db-muted: #7fa3cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--db-bg); color: var(--db-text);
+    font-size: 13px; overflow: hidden;
+    width: 100vw; height: 100vh;
+  }
+  .screen { display: flex; flex-direction: column; height: 100vh; padding: 14px 18px 12px; gap: 12px; }
+
+  /* 顶栏 */
+  .db-header { position: relative; height: 58px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .db-header .title { font-size: 24px; font-weight: 700; letter-spacing: 6px; color: #fff; }
+  .db-header .sub { position: absolute; right: 0; bottom: 8px; font-size: 11px; color: var(--db-muted); }
+  .db-header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--db-blue), transparent);
+  }
+  .db-date { position: absolute; left: 0; bottom: 8px; font-size: 11px; color: var(--db-muted); }
+
+  /* 三栏布局 */
+  .db-body { flex: 1; display: flex; gap: 12px; min-height: 0; }
+  .db-col { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .db-col.side { flex: 0 0 26%; }
+
+  /* 面板 */
+  .panel {
+    background: var(--db-panel); border: 1px solid var(--db-line);
+    border-radius: 6px; padding: 12px 14px; position: relative;
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .panel .p-title {
+    font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .panel .p-title::before { content: ""; width: 4px; height: 14px; background: var(--db-blue); border-radius: 1px; }
+  .panel .p-sub { font-size: 11px; color: var(--db-muted); margin: -6px 0 8px 12px; }
+
+  /* 核心指标 */
+  .kpi-row { display: flex; gap: 12px; flex-shrink: 0; }
+  .kpi {
+    flex: 1; background: var(--db-panel); border: 1px solid var(--db-line);
+    border-radius: 6px; padding: 12px 16px; position: relative; overflow: hidden;
+  }
+  .kpi .k-num { font-size: 30px; font-weight: 700; color: #fff; font-family: "Arial", sans-serif; line-height: 1.1; }
+  .kpi .k-num small { font-size: 12px; font-weight: 400; color: var(--db-muted); margin-left: 3px; }
+  .kpi .k-label { font-size: 12px; color: var(--db-muted); margin-top: 3px; }
+  .kpi .k-icon { position: absolute; right: 12px; top: 10px; width: 26px; height: 26px; border-radius: 50%; opacity: .9; }
+  .kpi .k-num.blue { color: var(--db-blue); } .kpi .k-num.cyan { color: var(--db-cyan); }
+  .kpi .k-num.orange { color: var(--db-orange); } .kpi .k-num.green { color: var(--db-green); }
+  .kpi .k-icon.blue { background: var(--db-blue); } .kpi .k-icon.cyan { background: var(--db-cyan); }
+  .kpi .k-icon.orange { background: var(--db-orange); } .kpi .k-icon.green { background: var(--db-green); }
+
+  /* 中间地图占位 */
+  .map-panel { flex: 1; }
+  .map-wrap { flex: 1; position: relative; min-height: 0; }
+  .map-ring {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 240px; height: 240px; border-radius: 50%;
+    border: 1px dashed var(--db-line);
+  }
+  .map-ring::before {
+    content: ""; position: absolute; inset: 24px; border-radius: 50%;
+    border: 1px solid var(--db-line); background: rgba(58, 160, 255, 0.06);
+  }
+  .map-ring::after {
+    content: ""; position: absolute; inset: 64px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,160,255,.35) 0%, rgba(58,160,255,.05) 70%);
+    border: 1px solid var(--db-blue);
+  }
+  .map-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 2; }
+  .map-core .m-num { font-size: 40px; font-weight: 700; color: #fff; font-family: "Arial"; }
+  .map-core .m-label { font-size: 12px; color: var(--db-muted); margin-top: 2px; }
+  .map-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--db-cyan); box-shadow: 0 0 10px var(--db-cyan); }
+  .map-dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--db-cyan); opacity: .5; }
+  .map-dot .tip {
+    position: absolute; left: 14px; top: -6px; white-space: nowrap;
+    background: rgba(9, 26, 54, .9); border: 1px solid var(--db-line);
+    font-size: 11px; color: var(--db-text); padding: 3px 8px; border-radius: 3px;
+  }
+
+  /* 图表通用 */
+  .vbars { flex: 1; display: flex; align-items: flex-end; gap: 10px; padding-top: 6px; min-height: 0; }
+  .vbars .vb { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+  .vbars .vb-bar { width: 46%; max-width: 34px; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, #57b1ff, #1a6fd4); }
+  .vbars .vb-bar.hl { background: linear-gradient(180deg, #ffd08a, #ff8f1f); }
+  .vbars .vb-val { font-size: 10px; color: var(--db-text); }
+  .vbars .vb-name { font-size: 10px; color: var(--db-muted); }
+
+  .hbars { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; min-height: 0; }
+  .hbar { display: flex; align-items: center; gap: 8px; }
+  .hbar .hb-name { width: 64px; font-size: 11px; color: var(--db-text); flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hbar .hb-track { flex: 1; height: 9px; background: rgba(58,160,255,.12); border-radius: 5px; overflow: hidden; }
+  .hbar .hb-bar { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #1a6fd4, #57b1ff); }
+  .hbar .hb-bar.top { background: linear-gradient(90deg, #ff8f1f, #ffd08a); }
+  .hbar .hb-val { width: 52px; font-size: 11px; color: var(--db-muted); text-align: right; flex-shrink: 0; }
+
+  /* 实时动态 */
+  .feed { flex: 1; overflow: hidden; display: flex; flex-direction: column; gap: 7px; }
+  .feed .fd { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--db-text); background: rgba(58,160,255,.07); border-left: 2px solid var(--db-blue); padding: 6px 9px; border-radius: 0 3px 3px 0; }
+  .feed .fd .t { color: var(--db-muted); font-size: 10.5px; flex-shrink: 0; }
+  .feed .fd.green { border-left-color: var(--db-green); }
+  .feed .fd.orange { border-left-color: var(--db-orange); }
+
+  /* 待办列表 */
+  .todos { flex: 1; display: flex; flex-direction: column; gap: 8px; justify-content: space-evenly; }
+  .todo { display: flex; align-items: center; gap: 9px; font-size: 12px; }
+  .todo .td-no { width: 20px; height: 20px; border-radius: 50%; background: rgba(58,160,255,.15); color: var(--db-blue); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .todo .td-main { flex: 1; color: var(--db-text); }
+  .todo .td-sub { font-size: 10.5px; color: var(--db-muted); margin-top: 1px; }
+  .todo .td-tag { font-size: 10px; padding: 1px 8px; border-radius: 8px; flex-shrink: 0; }
+  .todo .td-tag.warn { background: rgba(255,169,64,.15); color: var(--db-orange); border: 1px solid rgba(255,169,64,.4); }
+  .todo .td-tag.ok { background: rgba(82,224,160,.12); color: var(--db-green); border: 1px solid rgba(82,224,160,.4); }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="db-header">
+    <span class="db-date">2026-12-08 周一 · 12:03:47</span>
+    <span class="title">周转房点餐系统 · 数据大屏</span>
+    <span class="sub">机关事务管理局</span>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="k-icon blue"></div><div class="k-num blue">96<small>户</small></div><div class="k-label">在册住户</div></div>
+    <div class="kpi"><div class="k-icon cyan"></div><div class="k-num cyan">128<small>份</small></div><div class="k-label">今日已订份数</div></div>
+    <div class="kpi"><div class="k-icon orange"></div><div class="k-num orange">14<small>块</small></div><div class="k-label">今日配送任务</div></div>
+    <div class="kpi"><div class="k-icon green"></div><div class="k-num green">97.6<small>%</small></div><div class="k-label">今日送达率</div></div>
+  </div>
+
+  <div class="db-body">
+    <!-- 左栏 -->
+    <div class="db-col side">
+      <div class="panel" style="flex:1;">
+        <div class="p-title">今日三餐订餐</div>
+        <div class="p-sub">份数统计</div>
+        <div class="vbars">
+          <div class="vb"><span class="vb-val">62</span><span class="vb-bar" style="height:52%"></span><span class="vb-name">早餐</span></div>
+          <div class="vb"><span class="vb-val">118</span><span class="vb-bar hl" style="height:96%"></span><span class="vb-name">午餐</span></div>
+          <div class="vb"><span class="vb-val">—</span><span class="vb-bar" style="height:8%;opacity:.4"></span><span class="vb-name">晚餐</span></div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="p-title">菜品热度 TOP5</div>
+        <div class="p-sub">近 7 天累计份数</div>
+        <div class="hbars">
+          <div class="hbar"><span class="hb-name">红烧排骨</span><span class="hb-track"><span class="hb-bar top" style="width:100%"></span></span><span class="hb-val">186 份</span></div>
+          <div class="hbar"><span class="hb-name">小米粥</span><span class="hb-track"><span class="hb-bar" style="width:84%"></span></span><span class="hb-val">156 份</span></div>
+          <div class="hbar"><span class="hb-name">清炒时蔬</span><span class="hb-track"><span class="hb-bar" style="width:76%"></span></span><span class="hb-val">142 份</span></div>
+          <div class="hbar"><span class="hb-name">番茄蛋汤</span><span class="hb-track"><span class="hb-bar" style="width:70%"></span></span><span class="hb-val">131 份</span></div>
+          <div class="hbar"><span class="hb-name">青椒肉丝</span><span class="hb-track"><span class="hb-bar" style="width:52%"></span></span><span class="hb-val">97 份</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中栏：地图 -->
+    <div class="db-col">
+      <div class="panel map-panel">
+        <div class="p-title">周转房配送点位</div>
+        <div class="p-sub">1–3 号楼 · 今日配送覆盖情况</div>
+        <div class="map-wrap">
+          <div class="map-ring"></div>
+          <div class="map-core"><div class="m-num">12 / 14</div><div class="m-label">已送达任务块 / 总任务块</div></div>
+          <span class="map-dot" style="left:22%;top:26%"><span class="tip">1 号楼 · 已送达 8/8</span></span>
+          <span class="map-dot" style="left:50%;top:18%"><span class="tip">2 号楼 · 配送中 2/4</span></span>
+          <span class="map-dot" style="left:74%;top:34%;background:var(--db-orange);box-shadow:0 0 10px var(--db-orange)"><span class="tip">3 号楼 · 异常 1（改约中）</span></span>
+          <span class="map-dot" style="left:34%;top:64%"><span class="tip">食堂 · 备餐中</span></span>
+          <span class="map-dot" style="left:66%;top:72%"><span class="tip">本周台账 · 已归档</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏 -->
+    <div class="db-col side">
+      <div class="panel" style="flex:1;">
+        <div class="p-title">实时动态</div>
+        <div class="feed">
+          <div class="fd green"><span class="t">11:58</span>3-201 订单已送达 · 赵师傅</div>
+          <div class="fd"><span class="t">11:52</span>2-402 订单已送达 · 王师傅</div>
+          <div class="fd orange"><span class="t">11:49</span>2-301 无人应门 · 待处理</div>
+          <div class="fd"><span class="t">11:32</span>午餐 54 单全部转配送</div>
+          <div class="fd"><span class="t">10:58</span>午餐备餐完成 · 出餐 118 份</div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="p-title">异常与待办</div>
+        <div class="todos">
+          <div class="todo"><span class="td-no">1</span><span class="td-main">2-301 无人应门<span class="td-sub">孙师傅上报 · 已电话留言</span></span><span class="td-tag warn">处理中</span></div>
+          <div class="todo"><span class="td-no">2</span><span class="td-main">12/9 晚餐菜单未排<span class="td-sub">建议今日 16:00 前完成</span></span><span class="td-tag warn">待排餐</span></div>
+          <div class="todo"><span class="td-no">3</span><span class="td-main">本周台账周报<span class="td-sub">12/1–12/8 数据已就绪</span></span><span class="td-tag ok">可导出</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

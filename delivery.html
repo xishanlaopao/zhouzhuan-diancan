@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>餐饮管理端 · 配送管理</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<style>
+  .task-card { padding: 12px; }
+  .task-head { display: flex; justify-content: space-between; align-items: center; }
+  .task-name { font-size: 15px; font-weight: bold; }
+  .task-sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+  .assign-row { display: flex; gap: 8px; margin-top: 10px; }
+  .assign-row select { flex: 1; min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 13px; }
+  .assign-row .btn { padding: 8px 18px; }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="m-header">
+      <span>配送管理</span>
+      <span class="m-sub">12月8日 午餐</span>
+    </div>
+    <div class="m-body">
+      <div class="seg" id="segTask">
+        <a class="active" onclick="switchTab('assign', this)">待指派 <span class="s-count">3</span></a>
+        <a onclick="switchTab('doing', this)">配送中 <span class="s-count">2</span></a>
+        <a onclick="switchTab('done', this)">已完成 <span class="s-count">4</span></a>
+        <a onclick="switchTab('abnormal', this)">异常 <span class="s-count">1</span></a>
+      </div>
+
+      <!-- 待指派 -->
+      <div class="task-panel" id="tab-assign">
+        <div class="card task-card">
+          <div class="task-head">
+            <div><div class="task-name">午餐-A1 · 1 号楼 1 单元</div><div class="task-sub">5 户 / 8 份</div></div>
+          </div>
+          <div class="assign-row">
+            <select><option>选择配送员</option><option>王师傅</option><option>赵师傅</option><option>孙师傅</option></select>
+            <button class="btn" onclick="toast('已指派')">指派</button>
+          </div>
+        </div>
+        <div class="card task-card">
+          <div class="task-head">
+            <div><div class="task-name">午餐-A2 · 2 号楼 1–2 单元</div><div class="task-sub">4 户 / 6 份</div></div>
+          </div>
+          <div class="assign-row">
+            <select><option>选择配送员</option><option>王师傅</option><option>赵师傅</option></select>
+            <button class="btn" onclick="toast('已指派')">指派</button>
+          </div>
+        </div>
+        <div class="card task-card">
+          <div class="task-head">
+            <div><div class="task-name">午餐-B1 · 3 号楼</div><div class="task-sub">6 户 / 9 份</div></div>
+          </div>
+          <div class="assign-row">
+            <select><option>选择配送员</option><option>赵师傅</option><option>孙师傅</option></select>
+            <button class="btn" onclick="toast('已指派')">指派</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 配送中 -->
+      <div class="task-panel" id="tab-doing" style="display:none;">
+        <div class="card task-card">
+          <div class="line-item" style="padding:0;border:none;">
+            <div><div class="task-name">午餐-C2 · 王师傅</div><div class="task-sub">4 户 / 6 份 · 已送达 2 户 · 最新 11:52</div></div>
+            <span class="tag tag-orange">配送中</span>
+          </div>
+        </div>
+        <div class="card task-card">
+          <div class="line-item" style="padding:0;border:none;">
+            <div><div class="task-name">午餐-C3 · 孙师傅</div><div class="task-sub">6 户 / 9 份 · 已送达 4 户</div></div>
+            <span class="tag tag-orange">配送中</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 已完成 -->
+      <div class="task-panel" id="tab-done" style="display:none;">
+        <div class="card task-card">
+          <div class="line-item" style="padding:0;border:none;">
+            <div><div class="task-name">午餐-C1 · 赵师傅</div><div class="task-sub">8 户全部送达 · 11:20–11:58</div></div>
+            <span class="tag tag-green">已完成</span>
+          </div>
+        </div>
+        <div class="card task-card">
+          <div class="line-item" style="padding:0;border:none;">
+            <div><div class="task-name">午餐-B2 · 王师傅</div><div class="task-sub">6 户全部送达 · 12:05 完成</div></div>
+            <span class="tag tag-green">已完成</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 异常 -->
+      <div class="task-panel" id="tab-abnormal" style="display:none;">
+        <div class="card task-card">
+          <div class="task-head">
+            <div><div class="task-name" style="color:var(--danger)">2-301 无人应门</div><div class="task-sub">孙师傅上报 · 已电话留言 · 糖醋鱼 ×1、番茄蛋汤 ×1</div></div>
+            <button class="btn btn-sm" onclick="toast('已联系住户改约，任务转回配送中')">处理</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="m-tabbar">
+      <a href="dashboard.html">工作台</a>
+      <a href="dishes.html">菜品</a>
+      <a href="orders.html">订单</a>
+      <a href="delivery.html" class="active">配送</a>
+    </div>
+  </div>
+  <div class="phone-note">
+    <h2>页面说明：配送管理</h2>
+    <ul>
+      <li>四个页签：待指派 / 配送中 / 已完成 / 异常，各页签内容单一聚焦。</li>
+      <li>待指派：任务块 + 选人 + 一键指派；异常可直接处理转回配送中。</li>
+    </ul>
+    <p><a href="../index.html">← 返回原型总览</a></p>
+  </div>
+</div>
+<script src="assets/main.js?v=7"></script>
+<script>
+  function switchTab(name, el) {
+    document.querySelectorAll("#segTask a").forEach(function (a) { a.classList.remove("active"); });
+    el.classList.add("active");
+    ["assign", "doing", "done", "abnormal"].forEach(function (m) {
+      document.getElementById("tab-" + m).style.display = m === name ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>
