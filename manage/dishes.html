@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>餐饮管理端 · 当日菜品</title>
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="../assets/style.css?v=7">
 <style>
   .dish-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .d2-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; position: relative; }
@@ -45,7 +45,7 @@
       <div class="meal-panel" id="meal-lunch">
         <div class="dish-grid2">
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/paigu.jpg" alt="">
+            <img class="d2-img" src="../assets/img/paigu.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">红烧排骨</div>
               <div class="d2-stock">库存：28/30 份 · 26 户</div>
@@ -57,7 +57,7 @@
             </div>
           </div>
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/shishu.jpg" alt="">
+            <img class="d2-img" src="../assets/img/shishu.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">清炒时蔬</div>
               <div class="d2-stock">库存：15/40 份 · 15 户</div>
@@ -69,7 +69,7 @@
             </div>
           </div>
           <div class="d2-card off">
-            <img class="d2-img" src="assets/img/tangcuyu.jpg" alt="">
+            <img class="d2-img" src="../assets/img/tangcuyu.jpg" alt="">
             <div class="d2-sold-stamp">已售罄</div>
             <div class="d2-body">
               <div class="d2-name">糖醋鱼</div>
@@ -81,7 +81,7 @@
             </div>
           </div>
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/fanqietang.jpg" alt="">
+            <img class="d2-img" src="../assets/img/fanqietang.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">番茄蛋汤</div>
               <div class="d2-stock">库存：23 份 · 23 户</div>
@@ -99,7 +99,7 @@
       <div class="meal-panel" id="meal-breakfast" style="display:none;">
         <div class="dish-grid2">
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/baozi.jpg" alt="">
+            <img class="d2-img" src="../assets/img/baozi.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">肉包</div>
               <div class="d2-stock">库存：40/60 份 · 34 户</div>
@@ -111,7 +111,7 @@
             </div>
           </div>
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/xiaomizhou.jpg" alt="">
+            <img class="d2-img" src="../assets/img/xiaomizhou.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">小米粥</div>
               <div class="d2-stock">库存：充足</div>
@@ -123,7 +123,7 @@
             </div>
           </div>
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/jidan.jpg" alt="">
+            <img class="d2-img" src="../assets/img/jidan.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">水煮蛋</div>
               <div class="d2-stock">库存：充足</div>
@@ -141,7 +141,7 @@
       <div class="meal-panel" id="meal-dinner" style="display:none;">
         <div class="dish-grid2">
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/qingjiao.jpg" alt="">
+            <img class="d2-img" src="../assets/img/qingjiao.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">青椒肉丝</div>
               <div class="d2-stock">库存：28/30 份 · 未开餐</div>
@@ -153,7 +153,7 @@
             </div>
           </div>
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/baicai.jpg" alt="">
+            <img class="d2-img" src="../assets/img/baicai.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">醋溜白菜</div>
               <div class="d2-stock">库存：充足 · 未开餐</div>
@@ -165,7 +165,7 @@
             </div>
           </div>
           <div class="d2-card">
-            <img class="d2-img" src="assets/img/zicaitang.jpg" alt="">
+            <img class="d2-img" src="../assets/img/zicaitang.jpg" alt="">
             <div class="d2-body">
               <div class="d2-name">紫菜蛋花汤</div>
               <div class="d2-stock">库存：充足 · 未开餐</div>
@@ -189,7 +189,7 @@
   </div>
 
 </div>
-<script src="assets/main.js?v=7"></script>
+<script src="../assets/main.js?v=7"></script>
 <script>
   function switchMeal(name, el) {
     document.querySelectorAll("#segMeal a").forEach(function (a) { a.classList.remove("active"); });

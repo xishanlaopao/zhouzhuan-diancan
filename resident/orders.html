@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的订单</title>
+<link rel="stylesheet" href="../assets/style.css?v=7">
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="m-header">
+      <span>我的订单</span>
+      <a class="hdr-link" href="home.html">3-502 张女士</a>
+    </div>
+
+    <div class="tabs">
+      <a href="javascript:void(0)" class="active" onclick="switchTab('cur', this)">当前订单</a>
+      <a href="javascript:void(0)" onclick="switchTab('done', this)">已完成</a>
+    </div>
+
+    <div class="m-body" style="overflow-y:auto;">
+      <!-- 当前订单 -->
+      <div id="tab-cur">
+        <div class="card">
+          <div class="od-head">
+            <div><div class="od-room">12月8日 · 午餐</div><div class="od-user">138****6721 · 3-502</div></div>
+            <span class="tag tag-blue">备餐中</span>
+          </div>
+          <div class="od-dish">红烧排骨 ×1、清炒时蔬 ×1</div>
+          <div class="od-no">预计 11:30 送达</div>
+          <div style="margin-top:8px;">
+            <button class="btn btn-sm btn-danger" onclick="showModal('modal-cancel')">取消订单</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="od-head">
+            <div><div class="od-room">12月8日 · 早餐</div><div class="od-user">138****6721 · 3-502</div></div>
+            <span class="tag tag-orange">配送中</span>
+          </div>
+          <div class="od-dish">肉包 ×2、小米粥 ×1、水煮蛋 ×2</div>
+          <div class="od-no">配送员 王师傅 · 138****3302</div>
+          <div style="margin-top:8px;">
+            <button class="btn btn-sm btn-outline" onclick="toast('正在呼叫配送员')">联系配送员</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 已完成 -->
+      <div id="tab-done" style="display:none;">
+        <div class="card">
+          <div class="od-head">
+            <div><div class="od-room">12月7日 · 晚餐</div><div class="od-user">138****6721 · 3-502</div></div>
+            <span class="tag tag-green">已确认</span>
+          </div>
+          <div class="od-dish">青椒肉丝 ×1、醋溜白菜 ×1、紫菜蛋花汤 ×1</div>
+          <div class="od-no">18:42 送达</div>
+        </div>
+        <div class="card">
+          <div class="od-head">
+            <div><div class="od-room">12月6日 · 午餐</div><div class="od-user">138****6721 · 3-502</div></div>
+            <span class="tag tag-green">已送达</span>
+          </div>
+          <div class="od-dish">红烧排骨 ×1、番茄蛋汤 ×1</div>
+          <div class="od-no">12:05 送达</div>
+          <div style="margin-top:8px;">
+            <button class="btn btn-sm" onclick="toast('已确认收餐');this.style.display='none'">确认收餐</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="od-head">
+            <div><div class="od-room">12月5日 · 早餐</div><div class="od-user">138****6721 · 3-502</div></div>
+            <span class="tag tag-green">已确认</span>
+          </div>
+          <div class="od-dish">肉包 ×2、水煮蛋 ×2</div>
+          <div class="od-no">08:12 送达</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-tabbar">
+      <a href="home.html">点餐</a>
+      <a href="orders.html" class="active">订单</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-mask" id="modal-cancel">
+  <div class="modal">
+    <h3>取消订单</h3>
+    <p>确定取消 12月8日午餐的订单吗？</p>
+    <div class="m-actions">
+      <button class="btn btn-outline" data-close="modal-cancel">再想想</button>
+      <button class="btn btn-danger" onclick="hideModal('modal-cancel');toast('订单已取消')">确定取消</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/main.js?v=7"></script>
+<script>
+  function switchTab(name, el) {
+    document.querySelectorAll(".tabs a").forEach(function (a) { a.classList.remove("active"); });
+    el.classList.add("active");
+    document.getElementById("tab-cur").style.display = name === "cur" ? "" : "none";
+    document.getElementById("tab-done").style.display = name === "done" ? "" : "none";
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>餐饮管理端 · 订单明细</title>
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<style>
+  .od-card { padding: 13px 14px; }
+  .od-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .od-room { font-size: 15px; font-weight: bold; }
+  .od-user { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .od-dish { font-size: 13px; color: var(--text); background: #f7f9fb; border-radius: 6px; padding: 6px 9px; margin: 6px 0; }
+  .od-no { font-size: 11px; color: #9aa0a8; }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="m-header">
+      <span>订单明细</span>
+      <span class="m-sub">12月8日 午餐</span>
+    </div>
+    <div class="m-body">
+      <div class="seg">
+        <a class="active">午餐 <span class="s-count">54</span></a>
+        <a onclick="toast('今日早餐 38 单')">早餐 <span class="s-count">38</span></a>
+        <a onclick="toast('今日晚餐 42 单')">晚餐 <span class="s-count">42</span></a>
+      </div>
+
+      <div class="card od-card">
+        <div class="od-head">
+          <div><div class="od-room">3-502</div><div class="od-user">张女士 · 138****6721</div></div>
+          <span class="tag tag-blue">备餐中</span>
+        </div>
+        <div class="od-dish">红烧排骨 ×1、清炒时蔬 ×1</div>
+        <div class="od-no">DD2612080012 · 09:36 下单</div>
+      </div>
+
+      <div class="card od-card">
+        <div class="od-head">
+          <div><div class="od-room">2-301</div><div class="od-user">刘先生 · 159****2214</div></div>
+          <span class="tag tag-blue">备餐中</span>
+        </div>
+        <div class="od-dish">糖醋鱼 ×1、番茄蛋汤 ×1</div>
+        <div class="od-no">DD2612080013 · 09:41 下单</div>
+      </div>
+
+      <div class="card od-card">
+        <div class="od-head">
+          <div><div class="od-room">1-102</div><div class="od-user">赵阿姨 · 186****7345</div></div>
+          <span class="tag tag-orange">配送中</span>
+        </div>
+        <div class="od-dish">红烧排骨 ×2、清炒时蔬 ×1</div>
+        <div class="od-no">DD2612080009 · 08:52 下单 · 王师傅配送</div>
+      </div>
+
+      <div class="card od-card">
+        <div class="od-head">
+          <div><div class="od-room">3-201</div><div class="od-user">周先生 · 137****5529</div></div>
+          <span class="tag tag-green">已送达</span>
+        </div>
+        <div class="od-dish">糖醋鱼 ×1</div>
+        <div class="od-no">DD2612080005 · 08:30 下单 · 11:47 送达</div>
+      </div>
+
+      <div class="card od-card">
+        <div class="od-head">
+          <div><div class="od-room">2-105</div><div class="od-user">吴女士 · 135****6608</div></div>
+          <span class="tag tag-gray">已取消</span>
+        </div>
+        <div class="od-dish">番茄蛋汤 ×1</div>
+        <div class="od-no">DD2612080018 · 10:02 取消 · 住户来电</div>
+      </div>
+    </div>
+    <div class="m-tabbar">
+      <a href="dashboard.html">工作台</a>
+      <a href="dishes.html">菜品</a>
+      <a href="orders.html" class="active">订单</a>
+      <a href="delivery.html">配送</a>
+    </div>
+  </div>
+
+</div>
+<script src="../assets/main.js?v=7"></script>
+</body>
+</html>
