@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商家端 · 住户名单</title>
+<link rel="stylesheet" href="../assets/mobile.css">
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+
+    <!-- iOS 状态栏 -->
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <span class="sb-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1F1F1F"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1F1F1F"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1F1F1F"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1F1F1F"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 4.5C2.9 2.8 5.3 1.8 8 1.8s5.1 1 7 2.7" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 7.2C4.7 6 6.3 5.3 8 5.3s3.3.7 4.6 1.9" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10" r="1.4" fill="#1F1F1F"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#1F1F1F" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#1F1F1F"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1F1F1F" fill-opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="m-header">
+      <span class="m-side"></span>
+      <span class="m-title">住户名单</span>
+      <a class="hdr-user" style="color:var(--brand);font-weight:600;background:var(--brand-light);border-color:transparent;" onclick="showModal('modal-add')">＋ 新增</a>
+    </div>
+
+    <div class="m-body scroll">
+      <!-- 搜索 -->
+      <div class="store-bar" style="padding:10px 14px;">
+        <input type="text" placeholder="姓名 / 房号 / 手机号搜索" style="flex:1;min-width:0;border:none;outline:none;font-size:14px;font-family:inherit;background:transparent;color:var(--t1);">
+        <span style="color:var(--brand);font-size:13px;font-weight:600;">搜索</span>
+      </div>
+
+      <div class="card">
+        <div class="line-item">
+          <div style="flex:1;">
+            <div class="li-main">张女士 · 3-502</div>
+            <div class="li-sub">138****6721 · 累计订餐 42 单</div>
+          </div>
+          <span class="tag tag-green">启用</span>
+        </div>
+        <div class="line-item">
+          <div style="flex:1;">
+            <div class="li-main">刘先生 · 2-301</div>
+            <div class="li-sub">159****2214 · 累计订餐 38 单</div>
+          </div>
+          <span class="tag tag-green">启用</span>
+        </div>
+        <div class="line-item">
+          <div style="flex:1;">
+            <div class="li-main">赵阿姨 · 1-102</div>
+            <div class="li-sub">186****7345 · 累计订餐 56 单</div>
+          </div>
+          <span class="tag tag-green">启用</span>
+        </div>
+        <div class="line-item">
+          <div style="flex:1;">
+            <div class="li-main">（已退宿）孙某 · 2-402</div>
+            <div class="li-sub">135****9083 · 累计订餐 12 单</div>
+          </div>
+          <span class="tag tag-gray">停用</span>
+        </div>
+        <div class="line-item">
+          <div style="flex:1;">
+            <div class="li-main">周先生 · 3-201</div>
+            <div class="li-sub">137****5529 · 累计订餐 27 单</div>
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="toast('已停用：该手机号将无法登录点餐')">停用</button>
+        </div>
+      </div>
+
+      <p class="form-tip" style="margin-top:4px;">共登记住户 96 人 · 启用 92 / 停用 4。停用住户不可登录点餐。</p>
+    </div>
+
+    <!-- 底部标签栏 -->
+    <div class="m-tabbar">
+      <a href="dashboard.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        工作台
+      </a>
+      <a href="dishes.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-8 7.5A8 8 0 0 1 4 13z"/><path d="M9 9.5V8"/><path d="M12 9.5V6.5"/><path d="M15 9.5V8"/></svg>
+        菜品
+      </a>
+      <a href="orders.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21V3.5z"/><path d="M9 8.5h6"/><path d="M9 12.5h6"/></svg>
+        订单
+      </a>
+      <a href="users.html" class="active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 5.8"/><path d="M17.5 20a5.5 5.5 0 0 0-3-4.6"/></svg>
+        住户
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- 新增住户 -->
+<div class="modal-mask" id="modal-add">
+  <div class="modal">
+    <h3>新增住户</h3>
+    <div class="form-item"><label>姓名 *</label><input type="text" placeholder="请输入姓名"></div>
+    <div class="form-item"><label>房号 *</label><input type="text" placeholder="如：3-502"></div>
+    <div class="form-item" style="margin-bottom:0;"><label>手机号 *</label><input type="tel" placeholder="11 位手机号"></div>
+    <div class="m-actions">
+      <button class="btn btn-plain" data-close="modal-add">取消</button>
+      <button class="btn" onclick="hideModal('modal-add');toast('已保存')">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

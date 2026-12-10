@@ -17,7 +17,7 @@
   --err: #FF4033;
   --err-light: #FFECEA;
   --dark: #2E2E3A;             /* 购物车悬浮栏深夜色 */
-  --disabled: #C2C2C2;         /* 售罄/禁用 */
+  --disabled: #C2C2C2;         /* 下架/禁用 */
   --t1: #1F1F1F;               /* 主标题 */
   --t2: #4D4D4D;               /* 正文 */
   --t3: #999999;               /* 辅助信息 */
@@ -230,7 +230,7 @@ button { font-family: inherit; }
 .stepper.pill .st-btn.minus { border: 1px solid var(--hairline); color: var(--brand); }
 .stepper.pill .st-btn { width: 28px; height: 28px; }
 
-/* 售罄：整卡 40% 置灰 + 角标 + 明日提醒 */
+/* 已售完/下架：整卡 40% 置灰 + 角标 + 明日提醒 */
 .m-dish.soldout .m-img, .m-dish.soldout .m-info { opacity: .4; filter: grayscale(.9); }
 .m-dish.soldout .sd-corner {
   position: absolute; top: 10px; right: -6px;

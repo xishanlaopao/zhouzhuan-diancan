@@ -3,59 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>周转房点餐系统</title>
-<link rel="stylesheet" href="assets/style.css?v=7">
+<title>周转房点餐系统 — 原型总览</title>
 <style>
-  .portal-hero { background: var(--primary-dark); color: #fff; padding: 40px 20px 36px; text-align: center; }
-  .portal-hero h1 { font-size: 26px; letter-spacing: 2px; }
-  .portal-hero p { font-size: 14px; opacity: .8; margin-top: 8px; }
-  .portal-grid { max-width: 1060px; margin: -30px auto 0; padding: 0 20px 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-  .portal-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px; display: block; color: var(--text); transition: box-shadow .15s; }
-  .portal-card:hover { box-shadow: 0 6px 18px rgba(31,58,102,.14); color: var(--text); }
-  .portal-card .p-tag { font-size: 12px; color: var(--primary); border: 1px solid var(--primary); border-radius: 3px; padding: 0 8px; display: inline-block; margin-bottom: 10px; }
-  .portal-card h3 { font-size: 17px; color: var(--primary-dark); margin-bottom: 6px; }
-  .portal-card p { font-size: 13px; color: var(--text-secondary); }
-  .portal-card .p-role { font-size: 12px; color: var(--text-secondary); margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 8px; }
-  .doc-links { max-width: 1060px; margin: 0 auto; padding: 0 20px 40px; }
+  :root {
+    --brand: #E85A1F;
+    --brand-dark: #1A2330;
+    --accent: #D4875A;
+    --text: #262626;
+    --text-2: #6b6b6b;
+    --border: #E3E0DB;
+    --bg: #F7F4F0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .hero { background: var(--brand-dark); color: #fff; padding: 44px 20px 40px; text-align: center; }
+  .hero h1 { font-size: 26px; letter-spacing: 2px; }
+  .hero p { font-size: 14px; opacity: .75; margin-top: 8px; }
+  .hero .ver {
+    display: inline-block; margin-top: 14px; font-size: 12px;
+    border: 1px solid rgba(212,135,90,.8); color: var(--accent);
+    border-radius: 999px; padding: 3px 14px; letter-spacing: 1px;
+  }
+  .grid {
+    max-width: 900px; margin: -28px auto 0; padding: 0 20px 26px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+  }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px; display: block; transition: box-shadow .15s, transform .15s;
+  }
+  .card:hover { box-shadow: 0 8px 24px rgba(26,35,48,.12); transform: translateY(-2px); }
+  .card .tag {
+    display: inline-block; font-size: 12px; color: var(--brand);
+    border: 1px solid var(--brand); border-radius: 4px; padding: 1px 10px; margin-bottom: 12px;
+  }
+  .card h3 { font-size: 17px; color: var(--brand-dark); margin-bottom: 8px; }
+  .card p { font-size: 13px; color: var(--text-2); }
+  .card .role {
+    font-size: 12px; color: var(--text-2); margin-top: 12px;
+    border-top: 1px dashed var(--border); padding-top: 10px;
+  }
+  .card .flow { margin-top: 10px; font-size: 12px; color: var(--brand); }
+  .docs { max-width: 900px; margin: 0 auto; padding: 0 20px 30px; }
+  .panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+  .panel-title { font-size: 15px; font-weight: 600; color: var(--brand-dark); margin-bottom: 10px; }
+  .panel a {
+    display: inline-block; margin: 4px 18px 4px 0; font-size: 13.5px;
+    color: var(--brand); border-bottom: 1px solid transparent;
+  }
+  .panel a:hover { border-bottom-color: var(--brand); }
+  .panel .tip { font-size: 12px; color: var(--text-2); margin-top: 10px; line-height: 1.8; }
+  .footer { text-align: center; font-size: 12px; color: var(--text-2); padding: 16px 0 36px; }
 </style>
 </head>
 <body>
-  <div class="portal-hero">
-    <h1>周转房点餐系统</h1>
-    <p>当日菜品管理 · 购物车下单 · 配送收尾 · 全程闭环</p>
+  <div class="hero">
+    <h1>周转房点餐系统 · 全套原型</h1>
+    <p>上架 — 下单预定 — 配餐配送 · 双端架构</p>
+    <span class="ver">V5.0 · 双端架构</span>
   </div>
-  <div class="portal-grid">
-    <a class="portal-card" href="resident/">
-      <span class="p-tag">住户端</span>
-      <h3>住户点餐</h3>
-      <p>当日菜品、购物车下单、订单跟踪、确认收餐。</p>
-      <div class="p-role">使用者：周转房住户</div>
+
+  <div class="grid">
+    <a class="card" href="resident/login.html">
+      <span class="tag">住户端 H5</span>
+      <h3>住户点餐端</h3>
+      <p>验证码登录、菜品标签分类浏览、购物车下单、订单跟踪（配餐中 / 配送中 / 已送达）、配送员联系方式查看。</p>
+      <div class="flow">体验路径：登录 → 点餐加购 → 下单 → 查看订单</div>
+      <div class="role">使用者：周转房住户</div>
     </a>
-    <a class="portal-card" href="manage/">
-      <span class="p-tag">管理端 · 餐饮公司</span>
-      <h3>餐饮管理</h3>
-      <p>当日菜品管理、订单明细、配送指派。</p>
-      <div class="p-role">使用者：餐饮公司人员</div>
-    </a>
-    <a class="portal-card" href="courier/">
-      <span class="p-tag">配送端</span>
-      <h3>配送作业</h3>
-      <p>接单、送餐上门、送达核销、异常上报。</p>
-      <div class="p-role">使用者：配送员</div>
-    </a>
-    <a class="portal-card" href="admin/">
-      <span class="p-tag">监管后台</span>
-      <h3>机关监管</h3>
-      <p>住户名单、供餐设置、订单监督、统计大屏。</p>
-      <div class="p-role">使用者：机关管理员</div>
+    <a class="card" href="merchant/dashboard.html">
+      <span class="tag">商家端 H5（合并端）</span>
+      <h3>商家运营端</h3>
+      <p>菜品拍照上架（标签分类，无餐次）、上下架管理、订单管理（配餐中/配送中/已送达/已取消）、安排配送、住户名单维护、台账导出。原三端合并于此。</p>
+      <div class="flow">体验路径：工作台 → 菜品管理 → 订单配送 → 住户</div>
+      <div class="role">使用者：餐饮公司人员</div>
     </a>
   </div>
-  <div class="doc-links">
+
+  <div class="docs">
     <div class="panel">
-      <div class="panel-title">文档资料</div>
-      <a href="周转房点餐系统项目方案.docx">项目方案（Word）</a>
-      <a href="周转房点餐系统项目方案.md" style="margin-left:18px;">项目方案（Markdown）</a>
+      <div class="panel-title">方案说明</div>
+      <p class="tip">
+        手机端页面以手机壳形式呈现，点击上方卡片进入各端。V5.0 口径：不再设独立配送员端（商家安排配送，住户可查配送员联系方式）；取消早中晚餐次（保留菜品标签）；无供餐时间窗限制，全天可下单；订单状态为 配餐中 → 配送中 → 已送达。
+      </p>
     </div>
   </div>
+
+  <div class="footer">周转房点餐系统 · 机关事务管理局</div>
 </body>
 </html>

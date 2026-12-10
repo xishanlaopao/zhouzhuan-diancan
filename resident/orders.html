@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>我的订单 · 住户端</title>
-<link rel="stylesheet" href="../assets/mobile.css?v=1">
+<link rel="stylesheet" href="../assets/mobile.css">
 </head>
 <body>
 <div class="phone-wrap">
@@ -39,19 +39,18 @@
         <div class="card">
           <div class="od-head">
             <div style="min-width:0;">
-              <div class="od-room">12月8日 · 午餐</div>
-              <div class="od-user">138****6721 · 3-502</div>
+              <div class="od-room">订单 DD2612100026</div>
+              <div class="od-user">12月10日 09:36 下单 · 3-502</div>
             </div>
-            <span class="tag tag-warn">备餐中</span>
+            <span class="tag tag-warn">配餐中</span>
           </div>
           <div class="steps">
-            <div class="step done">已下单</div>
-            <div class="step cur">备餐中</div>
+            <div class="step cur">配餐中</div>
             <div class="step">配送中</div>
             <div class="step">已送达</div>
           </div>
           <div class="od-dish">红烧排骨 ×1、清炒时蔬 ×1、米饭 ×1</div>
-          <div class="od-no">预计 11:30 送达 · 合计 <b class="num" style="color:var(--brand);">¥18.5</b></div>
+          <div class="od-no">商家配餐中，配餐完成后安排送餐上门 · 合计 <b class="num" style="color:var(--brand);">¥18.5</b></div>
           <div class="od-foot">
             <button class="btn btn-sm btn-plain" onclick="showModal('modal-cancel')">取消订单</button>
           </div>
@@ -60,21 +59,19 @@
         <div class="card">
           <div class="od-head">
             <div style="min-width:0;">
-              <div class="od-room">12月8日 · 早餐</div>
-              <div class="od-user">138****6721 · 3-502</div>
+              <div class="od-room">订单 DD2612100019</div>
+              <div class="od-user">12月10日 08:52 下单 · 3-502</div>
             </div>
             <span class="tag tag-brand">配送中</span>
           </div>
           <div class="steps">
-            <div class="step done">已下单</div>
-            <div class="step done">备餐中</div>
+            <div class="step done">配餐中</div>
             <div class="step cur">配送中</div>
             <div class="step">已送达</div>
           </div>
           <div class="od-dish">肉包 ×2、小米粥 ×1、水煮蛋 ×2</div>
-          <div class="od-no">配送员 王师傅 · 138****3302</div>
+          <div class="od-no">配送员 王师傅 · 正在送餐上门</div>
           <div class="od-foot">
-            <button class="btn btn-sm btn-plain" onclick="showModal('modal-cancel')">取消订单</button>
             <button class="btn btn-sm btn-outline" onclick="toast('正在呼叫配送员，请稍候…')">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
               联系配送员
@@ -96,7 +93,7 @@
             <path d="M96 62h6M99 59v6" stroke="#FFC9A6" stroke-width="2" stroke-linecap="round"/>
           </svg>
           <div class="eb-title">这里空空的，肚子是不是也空空的？</div>
-          <div class="eb-sub">去挑两道喜欢的菜，午餐马上安排</div>
+          <div class="eb-sub">去挑两道喜欢的菜，马上安排</div>
           <a class="eb-btn" href="home.html">去点餐</a>
         </div>
       </div>
@@ -106,38 +103,24 @@
         <div class="card">
           <div class="od-head">
             <div style="min-width:0;">
-              <div class="od-room">12月7日 · 晚餐</div>
-              <div class="od-user">138****6721 · 3-502</div>
+              <div class="od-room">订单 DD2612090088</div>
+              <div class="od-user">12月9日 下单 · 3-502</div>
             </div>
-            <span class="tag tag-green">已确认</span>
+            <span class="tag tag-green">已送达</span>
           </div>
           <div class="od-dish">青椒肉丝 ×1、醋溜白菜 ×1、紫菜蛋花汤 ×1</div>
-          <div class="od-no">18:42 送达 · 合计 <b class="num" style="color:var(--brand);">¥16</b></div>
+          <div class="od-no">12月9日 18:42 送达 · 合计 <b class="num" style="color:var(--brand);">¥16</b></div>
         </div>
         <div class="card">
           <div class="od-head">
             <div style="min-width:0;">
-              <div class="od-room">12月6日 · 午餐</div>
-              <div class="od-user">138****6721 · 3-502</div>
+              <div class="od-room">订单 DD2612080071</div>
+              <div class="od-user">12月8日 下单 · 3-502</div>
             </div>
             <span class="tag tag-green">已送达</span>
           </div>
           <div class="od-dish">红烧排骨 ×1、番茄蛋汤 ×1、米饭 ×1</div>
-          <div class="od-no">12:05 送达</div>
-          <div class="od-foot">
-            <button class="btn btn-sm btn-outline" onclick="gotReceipt(this)">确认收餐</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="od-head">
-            <div style="min-width:0;">
-              <div class="od-room">12月5日 · 早餐</div>
-              <div class="od-user">138****6721 · 3-502</div>
-            </div>
-            <span class="tag tag-green">已确认</span>
-          </div>
-          <div class="od-dish">肉包 ×2、水煮蛋 ×2</div>
-          <div class="od-no">08:12 送达</div>
+          <div class="od-no">12月8日 12:05 送达</div>
         </div>
       </div>
     </div>
@@ -158,7 +141,7 @@
     <div class="modal-mask" id="modal-cancel">
   <div class="modal">
     <h3>取消订单</h3>
-    <p>确定取消 12月8日午餐的订单吗？备餐开始前取消不扣费。</p>
+    <p>确定取消该笔订单吗？配餐开始前可取消，如有疑问请联系商家。</p>
     <div class="m-actions">
       <button class="btn btn-plain" data-close="modal-cancel">再想想</button>
       <button class="btn btn-danger" onclick="doCancel()">确定取消</button>
@@ -168,7 +151,7 @@
   </div>
 </div>
 
-<script src="../assets/main.js?v=8"></script>
+<script src="../assets/main.js"></script>
 <script>
   function switchTab(name, el) {
     document.querySelectorAll(".tabs a").forEach(function (a) { a.classList.remove("active"); });
@@ -181,17 +164,10 @@
     hideModal("modal-cancel");
     var cards = document.querySelectorAll("#tab-cur .card");
     if (cards.length) cards[0].remove();
-    toast("订单已取消，费用原路退回");
+    toast("订单已取消");
     if (!document.querySelectorAll("#tab-cur .card").length) {
       document.getElementById("curEmpty").style.display = "";
     }
-  }
-  /* 确认收餐 */
-  function gotReceipt(btn) {
-    btn.closest(".card").querySelector(".tag").className = "tag tag-green";
-    btn.closest(".card").querySelector(".tag").textContent = "已确认";
-    btn.remove();
-    toast("已确认收餐，期待明天再为您服务");
   }
 </script>
 </body>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商家端 · 系统设置</title>
+<link rel="stylesheet" href="../assets/mobile.css">
+</head>
+<body>
+<div class="phone-wrap">
+  <div class="phone">
+
+    <!-- iOS 状态栏 -->
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <span class="sb-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1F1F1F"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1F1F1F"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1F1F1F"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1F1F1F"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 4.5C2.9 2.8 5.3 1.8 8 1.8s5.1 1 7 2.7" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><path d="M3.4 7.2C4.7 6 6.3 5.3 8 5.3s3.3.7 4.6 1.9" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="10" r="1.4" fill="#1F1F1F"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#1F1F1F" stroke-opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#1F1F1F"/><path d="M23 4v4c1-.3 1.6-1 1.6-2S24 4.3 23 4z" fill="#1F1F1F" fill-opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="m-header">
+      <a class="back" href="dashboard.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        返回
+      </a>
+      <span class="m-title">系统设置</span>
+      <span class="m-side" style="min-width:48px;"></span>
+    </div>
+
+    <div class="m-body scroll">
+      <!-- 供餐基础设置（无时间限制） -->
+      <div class="m-section-title">供餐设置</div>
+      <div class="card">
+        <div class="line-item">
+          <div style="flex:1;">
+            <div class="li-main">默认供应份数</div>
+            <div class="li-sub">新增菜品时的默认供应量</div>
+          </div>
+          <input type="number" value="30" style="width:72px;padding:8px 10px;border:1px solid var(--hairline);border-radius:10px;font-family:inherit;font-size:14px;text-align:center;">
+        </div>
+        <div class="line-item">
+          <div style="flex:1;">
+            <div class="li-main">售完自动下架</div>
+            <div class="li-sub">供应份数订满后自动下架，住户端不可见</div>
+          </div>
+          <span class="tag tag-green">已开启</span>
+        </div>
+        <div class="line-item" style="border-bottom:none;">
+          <div style="flex:1;">
+            <div class="li-main">订单提醒</div>
+            <div class="li-sub">新订单实时提醒并计入配餐中</div>
+          </div>
+          <span class="tag tag-green">已开启</span>
+        </div>
+      </div>
+      <p class="form-tip" style="margin:-4px 0 12px;">已按需求取消供餐时间窗限制：菜品全天可下单，仅受供应份数与上下架控制。</p>
+
+      <!-- 住户名单维护入口 -->
+      <div class="m-section-title">名单与统计</div>
+      <div class="card">
+        <a class="line-item" href="users.html">
+          <div style="flex:1;">
+            <div class="li-main">住户名单维护</div>
+            <div class="li-sub">新增 / 停用住户，控制点餐登录资格</div>
+          </div>
+          <span class="ts-arrow" style="color:var(--t3);">›</span>
+        </a>
+        <a class="line-item" href="#" onclick="toast('台账统计已导出 Excel');return false;">
+          <div style="flex:1;">
+            <div class="li-main">台账统计导出</div>
+            <div class="li-sub">按日统计订单量与菜品份数，导出 Excel</div>
+          </div>
+          <span class="ts-arrow" style="color:var(--t3);">›</span>
+        </a>
+        <a class="line-item" href="#" onclick="toast('今日订单明细已导出');return false;" style="border-bottom:none;">
+          <div style="flex:1;">
+            <div class="li-main">订单明细导出</div>
+            <div class="li-sub">导出当日全量订单明细 Excel</div>
+          </div>
+          <span class="ts-arrow" style="color:var(--t3);">›</span>
+        </a>
+      </div>
+
+      <button class="btn btn-block" style="margin-top:8px;" onclick="toast('设置已保存')">保存设置</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

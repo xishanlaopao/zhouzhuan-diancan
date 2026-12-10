@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>餐饮管理端 · 新增菜品</title>
-<link rel="stylesheet" href="../assets/mobile.css?v=2">
+<title>商家端 · 新增菜品</title>
+<link rel="stylesheet" href="../assets/mobile.css">
 </head>
 <body>
 <div class="phone-wrap">
@@ -27,7 +27,7 @@
         返回
       </a>
       <span class="m-title">新增菜品</span>
-      <span class="m-side">12月8日</span>
+      <span class="m-side">12月10日</span>
     </div>
 
     <div class="m-body scroll">
@@ -50,12 +50,15 @@
           <div class="form-err">请输入菜品名称</div>
         </div>
         <div class="form-item">
-          <label>所属餐次 *</label>
-          <div class="seg" style="margin-bottom:0;" id="segMeal">
-            <a>早餐</a>
-            <a class="active">午餐</a>
-            <a>晚餐</a>
+          <label>菜品标签 *</label>
+          <div class="seg" style="margin-bottom:0;" id="segTag">
+            <a>热销</a>
+            <a>荤菜</a>
+            <a>素菜</a>
+            <a>汤粥</a>
+            <a class="active">主食</a>
           </div>
+          <div class="form-tip">按标签归类展示，供住户端分类浏览</div>
         </div>
         <div class="form-row">
           <div class="form-item" id="priceItem">
@@ -75,17 +78,17 @@
       </div>
 
       <button class="btn btn-block" style="margin-top:4px;" onclick="saveDish()">保存并上架</button>
-      <p class="form-tip" style="text-align:center;margin-top:12px;">上架后立即同步至住户端今日菜单</p>
+      <p class="form-tip" style="text-align:center;margin-top:12px;">上架后立即同步至住户端今日菜单，全天可下单</p>
     </div>
   </div>
 </div>
 
-<script src="../assets/main.js?v=8"></script>
+<script src="../assets/main.js"></script>
 <script>
-  /* 餐次分段选中态 */
-  document.querySelectorAll("#segMeal a").forEach(function (a) {
+  /* 标签分段选中态 */
+  document.querySelectorAll("#segTag a").forEach(function (a) {
     a.addEventListener("click", function () {
-      document.querySelectorAll("#segMeal a").forEach(function (x) { x.classList.remove("active"); });
+      document.querySelectorAll("#segTag a").forEach(function (x) { x.classList.remove("active"); });
       a.classList.add("active");
     });
   });
@@ -93,7 +96,7 @@
   function takePhoto(box) {
     box.innerHTML = '<span class="pb-ico" style="background:var(--green-light);color:var(--green);">' +
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>' +
-      '已选取 IMG_20261208_0941.jpg';
+      '已选取 IMG_20261210_0941.jpg';
     box.style.borderColor = "var(--green)";
     toast("图片已添加");
   }
@@ -105,7 +108,7 @@
     document.getElementById("priceItem").classList.toggle("error", !priceOk);
     if (!nameOk) { toast("请输入菜品名称", "err"); return; }
     if (!priceOk) { toast("请输入售价", "err"); return; }
-    toast("已加入今日午餐菜单");
+    toast("已上架，住户端菜单已同步");
     setTimeout(function () { location.href = "dishes.html"; }, 800);
   }
   document.querySelectorAll(".form-item input").forEach(function (inp) {
